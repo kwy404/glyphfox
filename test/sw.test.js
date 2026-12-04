@@ -43,7 +43,7 @@ describe('service worker', () => {
     for (const page of ['index.html', 'icons.html', 'studio.html', 'docs.html', 'changelog.html', 'pt-br/index.html']) {
       const html = readFileSync(join(docs, page), 'utf8');
       for (const m of html.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)) {
-        if (m[1].includes('universe/')) continue;
+        if (m[1].includes('universe/') || m[1].startsWith('https://')) continue;
         expect(m[1], `${page} ${m[1]}`).toMatch(/\.[0-9a-f]{8}\.css$/);
       }
       const entry = /<script type="module" src="([^"]+)"/.exec(html);

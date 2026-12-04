@@ -190,7 +190,9 @@ describe('studio site', () => {
     }
     for (const name of ['sitting', 'running', 'drawing', 'orbit']) expect(existsSync(join(docs, 'assets', 'fenn', `${name}.svg`)), name).toBe(true);
     expect(read(join(docs, 'index.html'))).toContain('<!--art:sitting:hero-mascot-->');
-    expect(read(join(docs, '404.html'))).toContain('<!--art:running:nf-art-->');
+    // The 404 page has its own riso illustration (docs/DESIGN.md), the landing page its poster and spot art.
+    expect(read(join(docs, '404.html'))).toContain('<svg class="riso-art nf-art" viewBox=');
+    expect(read(join(docs, 'index.html'))).toContain('<svg class="riso-art hero-poster" viewBox=');
   });
 
   it('keeps the vendored engine and the data next to the pages', () => {

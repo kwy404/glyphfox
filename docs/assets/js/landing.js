@@ -96,7 +96,7 @@ function heroSwarm(icons) {
   new MutationObserver(() => {
     readColors();
     draw(performance.now());
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-ink'] });
   const resize = () => {
     const r = canvas.getBoundingClientRect();
     dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -745,6 +745,43 @@ function countUp(total) {
   };
   requestAnimationFrame(step);
 }
+
+// Registration (docs/DESIGN.md, signature 1): the hero is printed with its
+// plates out of register; as the pointer comes near the headline or the
+// poster (or the keyboard focus enters the hero) they slide into register.
+function registration() {
+  const hero = $('.hero');
+  if (!hero || reduced) return;
+  const targets = [$('[data-register]'), $('.hero-stage')].filter(Boolean);
+  let raf = 0;
+  let k = 1;
+  const apply = () => {
+    raf = 0;
+    hero.style.setProperty('--rx', `${(1.4 * k).toFixed(2)}px`);
+    hero.style.setProperty('--ry', `${(-1 * k).toFixed(2)}px`);
+    hero.style.setProperty('--hx', `${(0.07 * k).toFixed(3)}em`);
+    hero.style.setProperty('--hy', `${(0.05 * k).toFixed(3)}em`);
+  };
+  const set = (v) => {
+    k = v;
+    if (!raf) raf = requestAnimationFrame(apply);
+  };
+  hero.addEventListener('pointermove', (e) => {
+    let d = Infinity;
+    for (const el of targets) {
+      const r = el.getBoundingClientRect();
+      const dx = Math.max(r.left - e.clientX, 0, e.clientX - r.right);
+      const dy = Math.max(r.top - e.clientY, 0, e.clientY - r.bottom);
+      d = Math.min(d, Math.hypot(dx, dy));
+    }
+    set(clamp(d / 260));
+  });
+  hero.addEventListener('pointerleave', () => set(1));
+  hero.addEventListener('focusin', () => set(0));
+  hero.addEventListener('focusout', () => set(1));
+}
+
+registration();
 
 loadIcons().then(({ icons }) => {
   countUp(icons.length);
