@@ -3,12 +3,36 @@
 // Addresses under /glyphfox/ work too, as on GitHub Pages. scripts/e2e.mjs
 // imports studioServer() to serve the site to the browser smoke test.
 import { createServer } from 'node:http';
-import { createReadStream, existsSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { extname, join, normalize, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 export const root = join(dirname(fileURLToPath(import.meta.url)), '..', 'docs');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.md': 'text/markdown; charset=utf-8', '.txt': 'text/plain; charset=utf-8', '.xml': 'application/xml', '.webm': 'video/webm', '.mp4': 'video/mp4', '.vtt': 'text/vtt; charset=utf-8', '.webp': 'image/webp', '.gif': 'image/gif' };
+
+// The universe page looks for its data at /universe-data/ on localhost. Serve
+// the built package data when it exists (npm run build -w packages/universe),
+// otherwise send the request to the published package on jsDelivr, which is
+// where the live site reads it. Either way the page never gets a 404.
+const universeDist = join(root, '..', 'packages', 'universe', 'dist');
+const universeVersion = (() => {
+  try {
+    return /VERSION\s*=\s*'([^']+)'/.exec(readFileSync(join(root, '..', 'packages', 'universe', 'src', 'version.js'), 'utf8'))[1];
+  } catch {
+    return 'latest';
+  }
+})();
+
+function universeData(rest, res) {
+  const file = join(universeDist, rest);
+  if (!file.startsWith(universeDist)) return res.writeHead(403).end();
+  if (existsSync(file) && statSync(file).isFile()) {
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache', 'access-control-allow-origin': '*' });
+    return createReadStream(file).pipe(res);
+  }
+  const cdn = `https://cdn.jsdelivr.net/npm/glyphfox-universe@${universeVersion}/dist/${rest.split(/[\\/]/).map(encodeURIComponent).join('/')}`;
+  res.writeHead(302, { location: cdn, 'cache-control': 'no-cache' }).end();
+}
 
 export function studioServer() {
   return createServer((req, res) => {
@@ -21,6 +45,7 @@ export function studioServer() {
       return;
     }
     if (/^glyphfox(?:[\\/]|$)/.test(path)) path = path.slice('glyphfox'.length).replace(/^[\\/]+/, '');
+    if (/^universe-data(?:[\\/]|$)/.test(path)) return universeData(path.slice('universe-data'.length).replace(/^[\\/]+/, ''), res);
     let file = join(root, path);
     if (!file.startsWith(root)) {
       res.writeHead(403).end();
