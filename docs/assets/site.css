@@ -1773,10 +1773,37 @@ a.card:hover {
 .ink-drums button[aria-checked='true']::after {
   border-color: var(--ink);
 }
-@media (max-width: 1080px) {
+/* Narrow desktops: a compact row of drums. */
+@media (max-width: 1080px) and (min-width: 861px) {
   .site-header .ink-drums {
-    display: none;
+    gap: 5px;
+    padding: 4px 6px;
   }
+  .site-header .ink-drums button {
+    width: 16px;
+    height: 16px;
+  }
+}
+/* Phones and tablets: the drums move into the menu (see partials/header.html), with big targets. */
+.nav .ink-drums {
+  flex-wrap: wrap;
+  align-self: flex-start;
+  gap: 14px;
+  margin: 14px 10px 0;
+  border-radius: var(--radius);
+  padding: 10px 14px;
+}
+.nav .ink-drums::before {
+  content: attr(aria-label);
+  flex-basis: 100%;
+  font: 600 11.5px/1.2 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+.nav .ink-drums button {
+  width: 32px;
+  height: 32px;
 }
 
 @media (prefers-reduced-motion: reduce) {
