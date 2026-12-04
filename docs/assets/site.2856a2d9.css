@@ -562,7 +562,9 @@ h3 {
 }
 /* Every big headline is printed with a second plate slightly out of register. */
 .title {
-  font-size: clamp(2.1rem, 4.8vw, 3.9rem);
+  /* Syne is wide: long Portuguese and German words must still fit a 360 px phone. */
+  font-size: clamp(1.8rem, 4.8vw + 0.4rem, 3.9rem);
+  overflow-wrap: anywhere;
   letter-spacing: -0.04em;
   line-height: 0.98;
   text-shadow: 0.05em 0.04em 0 var(--mis);
