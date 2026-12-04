@@ -2,6 +2,12 @@
 
 Todos los cambios importantes de glyphfox se documentan aquí. El formato sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.3.1] - 2026-11-13
+
+### Corregido
+
+- Un nombre de icono desconocido (por ejemplo `<glyph-fox name="github">`) ya no congela la página. El web component, el smart web component, Lit y Solid volvían a llamar al cargador después de cada redibujado, así que un nombre que no existe cargaba, redibujaba y cargaba sin fin en microtareas, y el navegador nunca llegaba a DOMContentLoaded. Un nombre que falló al cargar ahora se recuerda, el elemento se muestra vacío y la consola muestra una sola advertencia con un enlace para buscar en el conjunto. Registrar el icono más tarde con `registerIcons` hace que se muestre.
+
 ## [1.3.0] - 2026-10-24
 
 ### Añadido
