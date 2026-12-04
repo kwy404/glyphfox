@@ -17,6 +17,7 @@
     "check:docs": "node scripts/build.mjs --check && node scripts/labs/sketch-index.mjs --check",
     "check:i18n": "node scripts/check-i18n.mjs",
     "art": "node scripts/art.mjs",
+    "art:png": "node scripts/render-art.mjs",
     "test": "vitest run",
     "serve": "node scripts/serve.mjs",
     "e2e": "node scripts/e2e.mjs",

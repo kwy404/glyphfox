@@ -8,11 +8,11 @@ import { flattenNode } from '../../packages/glyphfox/src/core/geometry.js';
 
 const W = 1200;
 const H = 630;
-const BG_TOP = [0x0d, 0x0d, 0x12];
-const BG_BOTTOM = [0x07, 0x07, 0x0a];
-const ACCENT = [0xff, 0x7a, 0x1a];
-const TEXT = [0xf5, 0xf5, 0xf6];
-const TEXT_3 = [0x8c, 0x8c, 0x97];
+const BG_TOP = [0x1e, 0x1b, 0x23];
+const BG_BOTTOM = [0x14, 0x12, 0x17];
+const ACCENT = [0xff, 0x7a, 0x2a];
+const TEXT = [0xf4, 0xef, 0xe6];
+const TEXT_3 = [0xa3, 0x9c, 0xae];
 
 // Capitals on a 10 unit cap height (y grows down). p: polylines, a: arcs [cx, cy, r, from, to] in degrees.
 const FONT = {

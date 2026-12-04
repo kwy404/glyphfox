@@ -204,67 +204,97 @@ for (const [name, fn] of Object.entries(art)) write(join(root, 'docs', 'assets',
 // and the site preview (1200 x 630).
 const FIELD = ['home', 'search', 'heart', 'bell', 'camera', 'cloud', 'lock', 'folder', 'star', 'mail', 'user', 'settings', 'music', 'image', 'calendar', 'sun', 'moon', 'zap', 'gift', 'globe', 'compass', 'terminal', 'package', 'sparkles', 'map-pin', 'shopping-cart', 'message-circle', 'download', 'send', 'bookmark', 'shield', 'key', 'wifi', 'battery', 'code', 'database', 'cpu', 'headphones', 'video', 'mic'].filter((n) => gf.getIcon(n));
 
+// The banners follow the riso print shop of the site (docs/DESIGN.md): a
+// poster on newsprint (light) or black stock (dark) with the headline in two
+// plates, Fenn as a cut paper print over a halftone sun and stamped icons.
+const INK = {
+  dark: { paper: '#141217', sheet: '#1e1b23', ink: '#f4efe6', muted: '#c9c2d2', orange: '#ff7a2a', pink: '#ff6db3', blue: '#8199ff', sun: '#ffd04a', blend: 'screen' },
+  light: { paper: '#f1ebdf', sheet: '#f8f4ec', ink: '#1c1a22', muted: '#45404f', orange: '#ff6a13', pink: '#f2479b', blue: '#2f4fd8', sun: '#ffc21a', blend: 'multiply' },
+};
+const FONTS = "@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Martian+Mono:wdth,wght@75..100,500&family=Syne:wght@800&display=block');";
+const FENN_D = 'M4 2.5 9 7 15 7 20 2.5 20.5 9.5 22 13.5 15 16.5 12 21.5 9 16.5 2 13.5 3.5 9.5Z';
+
 function banner(w, h, theme) {
-  const dark = theme === 'dark';
-  const bg = dark ? '#07070a' : '#fbfaf8';
-  const fg = dark ? '#f5f5f6' : '#121014';
-  const muted = dark ? '#b4b4bd' : '#4b4852';
-  const line = dark ? 'rgba(255,255,255,.06)' : 'rgba(17,12,6,.07)';
-  const tile = dark ? '#0e0e13' : '#ffffff';
-  // The copy block keeps its proportions and the icon field takes the room
-  // left on the right, so the text never runs under the tiles.
+  const c = INK[theme];
   const scale = h / 400;
-  const ts = Math.min(scale, 1.3);
+  const ts = Math.min(scale, 1.35);
   const twoLines = scale > 1.2;
-  const tx = 64 * ts;
-  const textW = (twoLines ? 380 : 560) * ts;
-  const cell = 64 * Math.min(scale, 1.5);
-  const cols = Math.floor((w - tx - textW - 48 * ts) / cell + 0.05);
-  const rows = Math.floor((h - 40 * scale) / cell);
-  const gx = w - cols * cell - 40 * scale;
-  const gy = (h - rows * cell) / 2;
-  let field = '';
-  let k = 0;
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const name = FIELD[k % FIELD.length];
-      const accent = (r * 7 + c * 3) % 9 === 0;
-      const fade = Math.min(1, 0.25 + c / cols + 0.15);
-      const x = gx + c * cell;
-      const y = gy + r * cell;
-      const variant = ['outline', 'duotone', 'outline', 'solid'][(r + c) % 4];
-      const s = (cell * 0.5) / 24;
-      const markup = gf.toSvg(name, { variant, weight: 2, secondaryColor: accent ? ACCENT : undefined, color: accent ? ACCENT : fg }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
-      field += `<rect x="${r2(x + cell * 0.08)}" y="${r2(y + cell * 0.08)}" width="${r2(cell * 0.84)}" height="${r2(cell * 0.84)}" rx="${r2(cell * 0.2)}" fill="${tile}" stroke="${line}" opacity="${r2(fade)}"/>`;
-      field += `<g transform="translate(${r2(x + cell * 0.25)} ${r2(y + cell * 0.25)}) scale(${r2(s)})" fill="none" stroke="${accent ? ACCENT : fg}" color="${accent ? ACCENT : fg}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="${r2(fade)}">${markup}</g>`;
-      k++;
-    }
+  const tx = 72 * ts;
+  const cy = h / 2;
+  // Fenn and the sun on the right third.
+  const fs = Math.min(h * 0.58, w * 0.25);
+  const fx = w - fs - 110 * Math.min(scale, 1.2);
+  const fy = cy - fs * 0.52;
+  const k = fs / 24;
+  const sunR = fs * 0.62;
+  const sunX = fx + fs * 0.56;
+  const sunY = cy - fs * 0.04;
+  // Rubber stamp icons around Fenn.
+  let stamps = '';
+  const spots = [
+    [-0.3, -0.02, 'heart', c.pink, -8],
+    [-0.22, 0.78, 'star', c.blue, 6],
+    [1.02, -0.02, 'zap', c.orange, 10],
+    [1.08, 0.58, 'bell', c.blue, -6],
+    [0.1, 0.98, 'sparkles', c.orange, -4],
+    [0.62, 1.0, 'leaf', c.pink, 8],
+  ];
+  for (const [ux, uy, name, color, rot] of spots) {
+    if (!gf.getIcon(name)) continue;
+    const size = fs * 0.2;
+    const x = fx + ux * fs;
+    const y = fy + uy * fs;
+    const body = gf.toSvg(name, { weight: 2.2 }).replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+    stamps += `<g transform="translate(${r2(x)} ${r2(y)}) rotate(${rot})"><rect x="${r2(-size * 0.08)}" y="${r2(-size * 0.08)}" width="${r2(size * 1.16)}" height="${r2(size * 1.16)}" rx="${r2(size * 0.12)}" fill="${c.sheet}" stroke="${color}" stroke-width="${r2(2 * scale)}"/><g transform="scale(${r2(size / 24)})" fill="none" stroke="${color}" color="${color}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</g></g>`;
   }
-  const lift = twoLines ? 13 * ts : 0;
-  const cy = h / 2 - lift;
-  const fennSize = 96 * ts;
-  const fenn = `<g transform="translate(${r2(tx)} ${r2(cy - 118 * ts)}) scale(${r2(fennSize / 24)})" fill="none" stroke="${ACCENT}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${head(0, 0)}</g>`;
-  const font = 'Segoe UI Variable Display, Segoe UI, Inter, system-ui, sans-serif';
+  const fenn = `<g style="mix-blend-mode:${theme === 'light' ? c.blend : 'normal'}">
+<path d="${FENN_D}" transform="translate(${r2(fx + 6 * scale)} ${r2(fy - 4 * scale)}) scale(${r2(k)})" fill="${c.pink}" opacity=".9"/>
+<path d="${FENN_D}" transform="translate(${r2(fx)} ${r2(fy)}) scale(${r2(k)})" fill="${c.orange}" opacity=".95"/>
+</g>
+<g transform="translate(${r2(fx - 3 * scale)} ${r2(fy + 2 * scale)}) scale(${r2(k)})" fill="none" stroke="${c.blue}" stroke-width=".55" stroke-linecap="round" stroke-linejoin="round"><path d="${FENN_D}"/></g>
+<g transform="translate(${r2(fx)} ${r2(fy)}) scale(${r2(k)})" stroke="${c.ink}" stroke-linecap="round"><path d="M9 12h.01M15 12h.01" stroke-width="1.6"/></g>`;
+  const marks = [
+    [24, 24, 1, 1],
+    [w - 24, 24, -1, 1],
+    [24, h - 24, 1, -1],
+    [w - 24, h - 24, -1, -1],
+  ]
+    .map(([x, y, sx, sy]) => `<path d="M${x} ${y + sy * 14}v${-sy * 10}M${x + sx * 14} ${y}h${-sx * 10}" stroke="${c.muted}" stroke-width="1.2" fill="none"/>`)
+    .join('');
+  const bar = [c.orange, c.pink, c.blue, c.sun, c.ink]
+    .map((col, i) => `<rect x="${r2(tx + i * 22 * ts)}" y="${r2(h - 56 * scale)}" width="${r2(22 * ts)}" height="${r2(12 * scale)}" fill="${col}"/>`)
+    .join('');
+  const word = `font-family="Syne, Segoe UI, system-ui, sans-serif" font-size="${r2((twoLines ? 64 : 92) * ts)}" font-weight="800" letter-spacing="${r2(-3 * ts)}"`;
+  const wy = cy - (twoLines ? 40 : 18) * ts;
+  const tagline = 'Icons that move, morph and fuse.';
   const subText = twoLines
-    ? [`${gf.iconNames.length} original icons, variable axes, morph and fusion`, 'React, Vue, Svelte, Angular, web components, Tailwind, CLI']
-    : [`${gf.iconNames.length} original icons / React, Vue, Svelte, Angular, web components, Tailwind, CLI`];
+    ? [`${gf.iconNames.length} ORIGINAL ICONS / VARIABLE AXES / MORPH / FUSION`, 'REACT, VUE, SVELTE, ANGULAR, WEB COMPONENTS, TAILWIND, CLI']
+    : [`${gf.iconNames.length} ORIGINAL ICONS / REACT, VUE, SVELTE, ANGULAR, WEB, TAILWIND, CLI`];
   const sub = subText
-    .map((t, i) => `<text x="${r2(tx)}" y="${r2(cy + (110 + i * 26) * ts)}" font-family="Segoe UI, Inter, system-ui, sans-serif" font-size="${r2(15 * ts)}" fill="${muted}">${t}</text>`)
+    .map((t, i) => `<text x="${r2(tx)}" y="${r2(wy + (98 + i * 24) * ts)}" font-family="Martian Mono, Consolas, monospace" font-stretch="87.5%" font-size="${r2((twoLines ? 10.5 : 12.5) * ts)}" font-weight="500" letter-spacing="${r2(0.6 * ts)}" fill="${c.muted}">${t}</text>`)
     .join('\n');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="glyphfox: icons that move, morph and fuse">
+<style><![CDATA[${FONTS}]]></style>
 <defs>
-<radialGradient id="glow" cx=".8" cy="0" r=".9"><stop offset="0" stop-color="${ACCENT}" stop-opacity="${dark ? 0.28 : 0.16}"/><stop offset="1" stop-color="${ACCENT}" stop-opacity="0"/></radialGradient>
-<linearGradient id="word" x1="0" x2="1"><stop offset="0" stop-color="${fg}"/><stop offset=".55" stop-color="${dark ? '#ffb35c' : '#e86a00'}"/><stop offset="1" stop-color="${ACCENT}"/></linearGradient>
-<pattern id="grid" width="${r2(32 * scale)}" height="${r2(32 * scale)}" patternUnits="userSpaceOnUse"><path d="M${r2(32 * scale)} 0H0V${r2(32 * scale)}" fill="none" stroke="${line}"/></pattern>
+<filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 ${theme === 'dark' ? 1 : 0.1} 0 0 0 0 ${theme === 'dark' ? 1 : 0.1} 0 0 0 0 ${theme === 'dark' ? 1 : 0.12} 0 0 0 ${theme === 'dark' ? 0.07 : 0.1} 0"/></filter>
+<pattern id="dots" width="${r2(11 * scale)}" height="${r2(11 * scale)}" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><circle cx="${r2(5.5 * scale)}" cy="${r2(5.5 * scale)}" r="${r2(2.6 * scale)}" fill="${c.pink}"/></pattern>
+<radialGradient id="fade"><stop offset=".45" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="sunmask"><circle cx="${r2(sunX)}" cy="${r2(sunY)}" r="${r2(sunR * 1.35)}" fill="url(#fade)"/></mask>
 </defs>
-<rect width="${w}" height="${h}" fill="${bg}"/>
-<rect width="${w}" height="${h}" fill="url(#grid)"/>
-<rect width="${w}" height="${h}" fill="url(#glow)"/>
+<rect width="${w}" height="${h}" fill="${c.paper}"/>
+<rect width="${w}" height="${h}" filter="url(#grain)"/>
+<rect x="0" y="0" width="${w}" height="${r2(8 * scale)}" fill="${c.orange}"/><rect x="${r2(w / 3)}" y="0" width="${r2(w / 3)}" height="${r2(8 * scale)}" fill="${c.pink}"/><rect x="${r2((2 * w) / 3)}" y="0" width="${r2(w / 3 + 1)}" height="${r2(8 * scale)}" fill="${c.blue}"/>
+${marks}
+<g mask="url(#sunmask)"><circle cx="${r2(sunX)}" cy="${r2(sunY)}" r="${r2(sunR * 1.35)}" fill="url(#dots)"/></g>
+<circle cx="${r2(sunX + 10 * scale)}" cy="${r2(sunY - 8 * scale)}" r="${r2(sunR * 0.72)}" fill="${c.sun}" style="mix-blend-mode:${c.blend}"/>
+${stamps}
 ${fenn}
-<text x="${r2(tx)}" y="${r2(cy + 30 * ts)}" font-family="${font}" font-size="${r2(76 * ts)}" font-weight="700" letter-spacing="${r2(-3.4 * ts)}" fill="${fg}">glyph<tspan fill="${ACCENT}">fox</tspan></text>
-<text x="${r2(tx)}" y="${r2(cy + 76 * ts)}" font-family="${font}" font-size="${r2(26 * ts)}" font-weight="600" letter-spacing="${r2(-0.6 * ts)}" fill="url(#word)">Icons that move, morph and fuse.</text>
+<text x="${r2(tx + 5 * ts)}" y="${r2(wy + 4 * ts)}" ${word} fill="${c.pink}" opacity=".7">glyphfox</text>
+<text x="${r2(tx)}" y="${r2(wy)}" ${word} fill="${c.ink}">glyph<tspan fill="${c.orange}">fox</tspan></text>
+<rect x="${r2(tx)}" y="${r2(wy + 30 * ts)}" width="${r2((twoLines ? 400 : 470) * ts)}" height="${r2(20 * ts)}" fill="${c.orange}" opacity=".9"/>
+<text x="${r2(tx + 6 * ts)}" y="${r2(wy + 47 * ts)}" font-family="Hanken Grotesk, Segoe UI, system-ui, sans-serif" font-size="${r2((twoLines ? 25 : 29) * ts)}" font-weight="600" letter-spacing="${r2(-0.4 * ts)}" fill="${c.ink}">${tagline}</text>
 ${sub}
-${field}
+${bar}
 </svg>
 `;
 }
