@@ -76,6 +76,11 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
   <div class="log-body">
 <!-- log:start -->
 <p>Tous les changements notables de glyphfox sont consignés ici. Le format suit <a href="https://keepachangelog.com/fr/1.1.0/">Keep a Changelog</a> et le projet applique la <a href="https://semver.org/lang/fr/">gestion sémantique de version</a>.</p>
+<h2>1.3.1 - 2026-11-13</h2>
+<h3>Corrections</h3>
+<ul>
+<li>Un nom d'icône inconnu (par exemple <code>&lt;glyph-fox name="github"&gt;</code>) ne fige plus la page. Le web component, le smart web component, Lit et Solid rappelaient le chargeur après chaque nouveau rendu, si bien qu'un nom inexistant se chargeait, se redessinait et se rechargeait sans fin dans les microtâches, et le navigateur n'atteignait jamais DOMContentLoaded. Un nom dont le chargement a échoué est désormais mémorisé, l'élément s'affiche vide et la console affiche un seul avertissement avec un lien pour chercher dans le jeu. Enregistrer l'icône plus tard avec <code>registerIcons</code> la fait apparaître.</li>
+</ul>
 <h2>1.3.0 - 2026-10-24</h2>
 <h3>Ajouts</h3>
 <ul>

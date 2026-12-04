@@ -2,6 +2,12 @@
 
 Tous les changements notables de glyphfox sont consignés ici. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique la [gestion sémantique de version](https://semver.org/lang/fr/).
 
+## [1.3.1] - 2026-11-13
+
+### Corrections
+
+- Un nom d'icône inconnu (par exemple `<glyph-fox name="github">`) ne fige plus la page. Le web component, le smart web component, Lit et Solid rappelaient le chargeur après chaque nouveau rendu, si bien qu'un nom inexistant se chargeait, se redessinait et se rechargeait sans fin dans les microtâches, et le navigateur n'atteignait jamais DOMContentLoaded. Un nom dont le chargement a échoué est désormais mémorisé, l'élément s'affiche vide et la console affiche un seul avertissement avec un lien pour chercher dans le jeu. Enregistrer l'icône plus tard avec `registerIcons` la fait apparaître.
+
 ## [1.3.0] - 2026-10-24
 
 ### Ajouts
