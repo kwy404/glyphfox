@@ -211,7 +211,8 @@ const INK = {
   dark: { paper: '#141217', sheet: '#1e1b23', ink: '#f4efe6', muted: '#c9c2d2', orange: '#ff7a2a', pink: '#ff6db3', blue: '#8199ff', sun: '#ffd04a', blend: 'screen' },
   light: { paper: '#f1ebdf', sheet: '#f8f4ec', ink: '#1c1a22', muted: '#45404f', orange: '#ff6a13', pink: '#f2479b', blue: '#2f4fd8', sun: '#ffc21a', blend: 'multiply' },
 };
-const FONTS = "@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Martian+Mono:wdth,wght@75..100,500&family=Syne:wght@800&display=block');";
+// The banners name Syne, Hanken Grotesk and Martian Mono and load nothing: scripts/render-art.mjs
+// supplies the self hosted files from docs/assets/fonts when it renders the PNGs.
 const FENN_D = 'M4 2.5 9 7 15 7 20 2.5 20.5 9.5 22 13.5 15 16.5 12 21.5 9 16.5 2 13.5 3.5 9.5Z';
 
 function banner(w, h, theme) {
@@ -274,7 +275,6 @@ function banner(w, h, theme) {
     .map((t, i) => `<text x="${r2(tx)}" y="${r2(wy + (98 + i * 24) * ts)}" font-family="Martian Mono, Consolas, monospace" font-stretch="87.5%" font-size="${r2((twoLines ? 10.5 : 12.5) * ts)}" font-weight="500" letter-spacing="${r2(0.6 * ts)}" fill="${c.muted}">${t}</text>`)
     .join('\n');
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="glyphfox: icons that move, morph and fuse">
-<style><![CDATA[${FONTS}]]></style>
 <defs>
 <filter id="grain" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 ${theme === 'dark' ? 1 : 0.1} 0 0 0 0 ${theme === 'dark' ? 1 : 0.1} 0 0 0 0 ${theme === 'dark' ? 1 : 0.12} 0 0 0 ${theme === 'dark' ? 0.07 : 0.1} 0"/></filter>
 <pattern id="dots" width="${r2(11 * scale)}" height="${r2(11 * scale)}" patternUnits="userSpaceOnUse" patternTransform="rotate(18)"><circle cx="${r2(5.5 * scale)}" cy="${r2(5.5 * scale)}" r="${r2(2.6 * scale)}" fill="${c.pink}"/></pattern>
