@@ -7,7 +7,7 @@ Alle nennenswerten Änderungen an glyphfox werden hier dokumentiert. Das Format 
 ### Behoben
 
 - Auf Smartphones und Tablets lässt sich die Farbe wieder wechseln: unter 861 px liegen die Farbtrommeln im Menü, mit größeren Zielen, und zwischen 861 und 1080 px bleiben sie als kompakte Reihe in der Kopfzeile. In 1.4.0 waren sie unter 1080 px ausgeblendet.
-- Die Universum-Seite meldet beim lokalen Betrieb keinen 404 mehr für `/universe-data/catalog.json`. Diese Adresse wird nur auf localhost abgefragt; `npm run serve` liefert jetzt die gebauten Universum-Daten aus `packages/universe/dist` und leitet sonst auf das veröffentlichte Paket bei jsDelivr weiter, aus dem auch die Live-Website liest.
+- Die Universum-Seite meldet beim lokalen Betrieb keinen 404 mehr für `/universe-data/catalog.json`. Diese Adresse wird nur auf localhost abgefragt; `npm run serve` liefert jetzt die gebauten Universum-Daten aus `packages/universe/dist` und holt sie sonst aus dem veröffentlichten Paket bei jsDelivr, aus dem auch die Live-Website liest.
 - Die Banner-SVGs importieren Google Fonts nicht mehr. `npm run art:png` rendert sie mit den selbst gehosteten Schriften der Website und verweigert jede Anfrage an einen anderen Host.
 
 ## [1.4.0] - 2026-12-04

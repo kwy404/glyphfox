@@ -90,7 +90,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <h3>Corrections</h3>
 <ul>
 <li>Les téléphones et les tablettes peuvent de nouveau changer l'encre : sous 861 px, les tambours d'encre sont dans le menu, avec des cibles plus grandes, et entre 861 et 1080 px ils restent dans l'en-tête sous forme de rangée compacte. Dans la 1.4.0, ils étaient masqués sous 1080 px.</li>
-<li>La page de l'univers n'affiche plus de 404 pour <code>/universe-data/catalog.json</code> quand le site tourne en local. Cette adresse n'est consultée que sur localhost ; <code>npm run serve</code> sert maintenant les données de l'univers générées dans <code>packages/universe/dist</code> et, sinon, redirige vers le paquet publié sur jsDelivr, là où le site en ligne les lit.</li>
+<li>La page de l'univers n'affiche plus de 404 pour <code>/universe-data/catalog.json</code> quand le site tourne en local. Cette adresse n'est consultée que sur localhost ; <code>npm run serve</code> sert maintenant les données de l'univers générées dans <code>packages/universe/dist</code> et, sinon, les récupère depuis le paquet publié sur jsDelivr, là où le site en ligne les lit.</li>
 <li>Les SVG des bannières n'importent plus Google Fonts. <code>npm run art:png</code> les rend avec les polices hébergées par le site et refuse toute requête vers un autre hôte.</li>
 </ul>
 <h2>1.4.0 - 2026-12-04</h2>

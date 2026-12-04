@@ -90,7 +90,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <h3>Behoben</h3>
 <ul>
 <li>Auf Smartphones und Tablets lässt sich die Farbe wieder wechseln: unter 861 px liegen die Farbtrommeln im Menü, mit größeren Zielen, und zwischen 861 und 1080 px bleiben sie als kompakte Reihe in der Kopfzeile. In 1.4.0 waren sie unter 1080 px ausgeblendet.</li>
-<li>Die Universum-Seite meldet beim lokalen Betrieb keinen 404 mehr für <code>/universe-data/catalog.json</code>. Diese Adresse wird nur auf localhost abgefragt; <code>npm run serve</code> liefert jetzt die gebauten Universum-Daten aus <code>packages/universe/dist</code> und leitet sonst auf das veröffentlichte Paket bei jsDelivr weiter, aus dem auch die Live-Website liest.</li>
+<li>Die Universum-Seite meldet beim lokalen Betrieb keinen 404 mehr für <code>/universe-data/catalog.json</code>. Diese Adresse wird nur auf localhost abgefragt; <code>npm run serve</code> liefert jetzt die gebauten Universum-Daten aus <code>packages/universe/dist</code> und holt sie sonst aus dem veröffentlichten Paket bei jsDelivr, aus dem auch die Live-Website liest.</li>
 <li>Die Banner-SVGs importieren Google Fonts nicht mehr. <code>npm run art:png</code> rendert sie mit den selbst gehosteten Schriften der Website und verweigert jede Anfrage an einen anderen Host.</li>
 </ul>
 <h2>1.4.0 - 2026-12-04</h2>

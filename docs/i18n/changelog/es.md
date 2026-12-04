@@ -7,7 +7,7 @@ Todos los cambios importantes de glyphfox se documentan aquí. El formato sigue 
 ### Corregido
 
 - Los móviles y las tabletas vuelven a poder cambiar la tinta: por debajo de 861 px los tambores de tinta están en el menú, con objetivos más grandes, y entre 861 y 1080 px siguen en el encabezado en una fila compacta. En la 1.4.0 estaban ocultos por debajo de 1080 px.
-- La página del universo ya no registra un 404 para `/universe-data/catalog.json` cuando el sitio se ejecuta en local. Esa dirección solo se consulta en localhost; `npm run serve` ahora sirve los datos del universo generados en `packages/universe/dist` y, si no existen, redirige al paquete publicado en jsDelivr, que es de donde los lee el sitio publicado.
+- La página del universo ya no registra un 404 para `/universe-data/catalog.json` cuando el sitio se ejecuta en local. Esa dirección solo se consulta en localhost; `npm run serve` ahora sirve los datos del universo generados en `packages/universe/dist` y, si no existen, los obtiene del paquete publicado en jsDelivr, que es de donde los lee el sitio publicado.
 - Los SVG de los banners ya no importan Google Fonts. `npm run art:png` los renderiza con las fuentes alojadas en el propio sitio y rechaza cualquier petición a otro host.
 
 ## [1.4.0] - 2026-12-04

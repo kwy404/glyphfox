@@ -12,7 +12,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; ch
 
 // The universe page looks for its data at /universe-data/ on localhost. Serve
 // the built package data when it exists (npm run build -w packages/universe),
-// otherwise send the request to the published package on jsDelivr, which is
+// otherwise fetch it from the published package on jsDelivr, which is
 // where the live site reads it. Either way the page never gets a 404.
 const universeDist = join(root, '..', 'packages', 'universe', 'dist');
 const universeVersion = (() => {
@@ -23,16 +23,32 @@ const universeVersion = (() => {
   }
 })();
 
-function universeData(rest, res) {
+function universeData(req, rest, res) {
   const file = join(universeDist, rest);
   if (!file.startsWith(universeDist)) return res.writeHead(403).end();
   if (existsSync(file) && statSync(file).isFile()) {
     res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream', 'cache-control': 'no-cache', 'access-control-allow-origin': '*' });
     return createReadStream(file).pipe(res);
   }
+  // Proxy rather than redirect, so the browser only ever talks to this server.
   const cdn = `https://cdn.jsdelivr.net/npm/glyphfox-universe@${universeVersion}/dist/${rest.split(/[\\/]/).map(encodeURIComponent).join('/')}`;
-  res.writeHead(302, { location: cdn, 'cache-control': 'no-cache' }).end();
+  const head = req.method === 'HEAD';
+  const hit = universeCache.get(cdn);
+  const job = hit || fetch(cdn).then(async (r) => ({ status: r.status, type: r.headers.get('content-type') || 'application/octet-stream', body: Buffer.from(await r.arrayBuffer()) }));
+  if (!hit) universeCache.set(cdn, job);
+  job.then(
+    ({ status, type, body }) => {
+      if (status !== 200) universeCache.delete(cdn);
+      res.writeHead(status, { 'content-type': type, 'content-length': body.length, 'cache-control': 'no-cache' });
+      res.end(head ? undefined : body);
+    },
+    () => {
+      universeCache.delete(cdn);
+      res.writeHead(502).end();
+    },
+  );
 }
+const universeCache = new Map();
 
 export function studioServer() {
   return createServer((req, res) => {
@@ -45,7 +61,7 @@ export function studioServer() {
       return;
     }
     if (/^glyphfox(?:[\\/]|$)/.test(path)) path = path.slice('glyphfox'.length).replace(/^[\\/]+/, '');
-    if (/^universe-data(?:[\\/]|$)/.test(path)) return universeData(path.slice('universe-data'.length).replace(/^[\\/]+/, ''), res);
+    if (/^universe-data(?:[\\/]|$)/.test(path)) return universeData(req, path.slice('universe-data'.length).replace(/^[\\/]+/, ''), res);
     let file = join(root, path);
     if (!file.startsWith(root)) {
       res.writeHead(403).end();

@@ -90,7 +90,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <h3>Fixed</h3>
 <ul>
 <li>Phones and tablets can change the ink again: below 861 px the ink drums sit in the menu with larger targets, and between 861 and 1080 px they stay in the header as a compact row. In 1.4.0 they were hidden below 1080 px.</li>
-<li>The universe page no longer logs a 404 for <code>/universe-data/catalog.json</code> when you run the site locally. That address is only checked on localhost; <code>npm run serve</code> now serves the built universe data from <code>packages/universe/dist</code> and otherwise redirects to the published package on jsDelivr, which is where the live site reads it.</li>
+<li>The universe page no longer logs a 404 for <code>/universe-data/catalog.json</code> when you run the site locally. That address is only checked on localhost; <code>npm run serve</code> now serves the built universe data from <code>packages/universe/dist</code> and otherwise fetches them from the published package on jsDelivr, which is where the live site reads it.</li>
 <li>The banner SVGs no longer import Google Fonts. <code>npm run art:png</code> renders them with the site's self hosted fonts and refuses any request to another host.</li>
 </ul>
 <h2>1.4.0 - 2026-12-04</h2>

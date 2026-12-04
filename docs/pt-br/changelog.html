@@ -90,7 +90,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <h3>Corrigido</h3>
 <ul>
 <li>Celulares e tablets voltam a poder trocar a tinta: abaixo de 861 px os tambores de tinta ficam no menu, com alvos maiores, e entre 861 e 1080 px continuam no cabeçalho em uma fileira compacta. Na 1.4.0 eles ficavam escondidos abaixo de 1080 px.</li>
-<li>A página do universo não registra mais um 404 para <code>/universe-data/catalog.json</code> quando o site roda localmente. Esse endereço só é consultado em localhost; o <code>npm run serve</code> agora entrega os dados do universo gerados em <code>packages/universe/dist</code> e, se eles não existirem, redireciona para o pacote publicado no jsDelivr, que é de onde o site no ar lê os dados.</li>
+<li>A página do universo não registra mais um 404 para <code>/universe-data/catalog.json</code> quando o site roda localmente. Esse endereço só é consultado em localhost; o <code>npm run serve</code> agora entrega os dados do universo gerados em <code>packages/universe/dist</code> e, se eles não existirem, busca os dados no pacote publicado no jsDelivr, que é de onde o site no ar lê os dados.</li>
 <li>Os SVGs dos banners não importam mais o Google Fonts. O <code>npm run art:png</code> os renderiza com as fontes hospedadas pelo próprio site e recusa qualquer requisição a outro host.</li>
 </ul>
 <h2>1.4.0 - 2026-12-04</h2>
