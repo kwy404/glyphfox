@@ -2,6 +2,21 @@
 
 All notable changes to glyphfox are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.4.0] - 2026-12-04
+
+### Added
+
+- The site has a new design: a risograph print shop. Every section is printed in two or three inks, the headlines are misregistered and snap into register as the pointer comes near, the icon tiles press like rubber stamps, and Fenn is a cut paper print on the home page, the 404 page and the banners. The design is written down in `docs/DESIGN.md`.
+- Ink drums in the header re-ink the whole site (orange, pink, blue, sunflower or teal) for the session. They are a radio group that works with the arrow keys.
+- The site has no browser default controls left: selects open a listbox, color inputs open an ink swatch picker with a hue strip and a hex field, number inputs get stepper buttons, and checkboxes, ranges, file inputs and scrollbars are drawn in ink. The native controls stay in the page, so every tool works as before, and the new ones follow the WAI-ARIA patterns for their roles. They run on Voodoo.js.
+- `npm run art:png` renders the README banners, the social preview and the site's Open Graph image from their SVGs.
+
+### Fixed
+
+- The light and dark theme follows the system when nothing was chosen, cached pages pick up a new theme script, and browsers that force dark pages (Opera GX, Chromium Auto Dark Mode) keep the theme you picked.
+- The theme color of the browser bar now follows the theme toggle instead of staying dark.
+- CI failed on main because the committed service worker and asset manifest were older than the pages. They are rebuilt, and the workflow moved to actions/checkout v7, actions/setup-node v7 and actions/cache v6, which removes the Node.js 20 deprecation warning.
+
 ## [1.3.1] - 2026-11-13
 
 ### Fixed
