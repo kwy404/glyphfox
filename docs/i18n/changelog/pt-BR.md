@@ -2,6 +2,14 @@
 
 Todas as mudanças relevantes do glyphfox ficam registradas aqui. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.4.1] - 2026-12-04
+
+### Corrigido
+
+- Celulares e tablets voltam a poder trocar a tinta: abaixo de 861 px os tambores de tinta ficam no menu, com alvos maiores, e entre 861 e 1080 px continuam no cabeçalho em uma fileira compacta. Na 1.4.0 eles ficavam escondidos abaixo de 1080 px.
+- A página do universo não registra mais um 404 para `/universe-data/catalog.json` quando o site roda localmente. Esse endereço só é consultado em localhost; o `npm run serve` agora entrega os dados do universo gerados em `packages/universe/dist` e, se eles não existirem, redireciona para o pacote publicado no jsDelivr, que é de onde o site no ar lê os dados.
+- Os SVGs dos banners não importam mais o Google Fonts. O `npm run art:png` os renderiza com as fontes hospedadas pelo próprio site e recusa qualquer requisição a outro host.
+
 ## [1.4.0] - 2026-12-04
 
 ### Adicionado

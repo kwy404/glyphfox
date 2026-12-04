@@ -2,6 +2,14 @@
 
 All notable changes to glyphfox are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/).
 
+## [1.4.1] - 2026-12-04
+
+### Fixed
+
+- Phones and tablets can change the ink again: below 861 px the ink drums sit in the menu with larger targets, and between 861 and 1080 px they stay in the header as a compact row. In 1.4.0 they were hidden below 1080 px.
+- The universe page no longer logs a 404 for `/universe-data/catalog.json` when you run the site locally. That address is only checked on localhost; `npm run serve` now serves the built universe data from `packages/universe/dist` and otherwise redirects to the published package on jsDelivr, which is where the live site reads it.
+- The banner SVGs no longer import Google Fonts. `npm run art:png` renders them with the site's self hosted fonts and refuses any request to another host.
+
 ## [1.4.0] - 2026-12-04
 
 ### Added

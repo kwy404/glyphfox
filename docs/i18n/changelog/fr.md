@@ -2,6 +2,14 @@
 
 Tous les changements notables de glyphfox sont consignés ici. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique la [gestion sémantique de version](https://semver.org/lang/fr/).
 
+## [1.4.1] - 2026-12-04
+
+### Corrections
+
+- Les téléphones et les tablettes peuvent de nouveau changer l'encre : sous 861 px, les tambours d'encre sont dans le menu, avec des cibles plus grandes, et entre 861 et 1080 px ils restent dans l'en-tête sous forme de rangée compacte. Dans la 1.4.0, ils étaient masqués sous 1080 px.
+- La page de l'univers n'affiche plus de 404 pour `/universe-data/catalog.json` quand le site tourne en local. Cette adresse n'est consultée que sur localhost ; `npm run serve` sert maintenant les données de l'univers générées dans `packages/universe/dist` et, sinon, redirige vers le paquet publié sur jsDelivr, là où le site en ligne les lit.
+- Les SVG des bannières n'importent plus Google Fonts. `npm run art:png` les rend avec les polices hébergées par le site et refuse toute requête vers un autre hôte.
+
 ## [1.4.0] - 2026-12-04
 
 ### Ajouts
