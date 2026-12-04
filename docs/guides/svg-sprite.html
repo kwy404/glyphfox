@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/svg-sprite.png">
 <meta name="twitter:image:alt" content="SVG sprites: glyphfox">
 <link rel="stylesheet" href="../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kwy404.github.io/glyphfox/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/guides/"},{"@type":"ListItem","position":3,"name":"SVG sprites","item":"https://kwy404.github.io/glyphfox/guides/svg-sprite.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When is a sprite better than components?","acceptedAnswer":{"@type":"Answer","text":"On server rendered or static sites without a JavaScript framework, and on pages that repeat many icons: the symbols are downloaded once and every use is a few bytes of markup. Components win when icons change with state, morph, animate or need a second color, because a sprite is fixed at build time."}},{"@type":"Question","name":"Can I reference the sprite on jsDelivr directly?","acceptedAnswer":{"@type":"Answer","text":"Not with use, because browsers block external references to other origins. Fetch the file and insert it into the page, as shown above, or copy it to your own server."}}]}</script>
 </head>
@@ -294,6 +294,6 @@ cloud&amp;lock:overlap</pre></div>
     </div>
   </div>
 </footer>
-<script type="module" src="page.js"></script>
+<script type="module" src="page.js?v=d52ff2cae3"></script>
 </body>
 </html>

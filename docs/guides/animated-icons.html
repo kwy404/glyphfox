@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/animated-icons.png">
 <meta name="twitter:image:alt" content="Animated icons: glyphfox">
 <link rel="stylesheet" href="../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kwy404.github.io/glyphfox/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/guides/"},{"@type":"ListItem","position":3,"name":"Animated icons","item":"https://kwy404.github.io/glyphfox/guides/animated-icons.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do animated icons need JavaScript?","acceptedAnswer":{"@type":"Answer","text":"Living states do not: the CSS is inside the SVG, so a server rendered or static icon animates on mount and on hover with no script. The CSS only morph from toSvg also runs without a framework. Component morphs such as MorphIcon use JavaScript to compute the frames."}},{"@type":"Question","name":"Can an icon morph and play a preset at the same time?","acceptedAnswer":{"@type":"Answer","text":"Yes. animate and morphTo are independent props, so a heart can pop on click while it morphs to the solid style: \u003cHeartIcon animate=\"pop\" morphTo=\"heart/solid\" trigger=\"click\" />."}}]}</script>
 </head>
@@ -361,6 +361,6 @@ registerIcons([iconPlay, iconPause]);
     </div>
   </div>
 </footer>
-<script type="module" src="page.js"></script>
+<script type="module" src="page.js?v=d52ff2cae3"></script>
 </body>
 </html>

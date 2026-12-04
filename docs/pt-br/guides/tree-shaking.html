@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/tree-shaking.png">
 <meta name="twitter:image:alt" content="Tree shaking de ícones: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://kwy404.github.io/glyphfox/pt-br/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://kwy404.github.io/glyphfox/pt-br/guides/"},{"@type":"ListItem","position":3,"name":"Tree shaking","item":"https://kwy404.github.io/glyphfox/pt-br/guides/tree-shaking.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Por que a saída do meu build tem centenas de arquivos minúsculos?","acceptedAnswer":{"@type":"Answer","text":"Com webpack ou esbuild, são os chunks lazy do loader sob demanda, um por ícone, preparados porque um nome pode ser pedido como string em tempo de execução. Eles ficam no servidor, a menos que uma página renderize um nome que não foi importado, então não custam nada para os usuários. Se você registrar os seus nomes com registerIcons, eles nunca serão requisitados. Um build de produção do Vite não cria esses arquivos, como explicado em ícones pedidos pelo nome."}},{"@type":"Question","name":"Quanto custa cada ícone extra?","acceptedAnswer":{"@type":"Answer","text":"Na medição acima, cerca de 0,2 KB com gzip por ícone, além do runtime compartilhado de aproximadamente 28 KB com gzip. O runtime é pago uma única vez, então o segundo ícone sai muito mais barato do que o primeiro."}}]}</script>
 </head>
@@ -263,6 +263,6 @@ grep <span class="tok-a">-ohE</span> <span class="tok-s">'name:["`][a-z0-9-]+["`
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

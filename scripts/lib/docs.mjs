@@ -10,7 +10,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { buildAssets, precacheList, serviceWorker, sha256, staleAssets, withAssets } from './assets.mjs';
+import { buildAssets, fixedVersion, precacheList, serviceWorker, sha256, staleAssets, withAssets, withFixedAssets, withFixedModule } from './assets.mjs';
 import { findPages, langPath, loadI18n, moveLinks, notFoundPage, runtimeKeys, translate, usesStrings, withAlternates, withLangUi } from './i18n.mjs';
 
 const PARTIALS = ['head', 'header', 'footer'];
@@ -263,6 +263,13 @@ export async function docsFiles(root, icons, { version }) {
     const { lang, page } = pageOf(docs, file, i18n);
     files[file] = withAssets(withLangUi(text, page, lang, seoCtx), assets);
   }
+
+  // Files that keep their names (guides script and style, the universe page and its modules) get
+  // ?v=<hash of their sources> in every page, and the universe modules import with the same version.
+  const source = (rel) => (files[join(docs, rel)] !== undefined ? files[join(docs, rel)] : readFileSync(join(docs, rel), 'utf8'));
+  const fixed = fixedVersion(source);
+  for (const rel of ['universe/universe.js', 'universe/gallery.js']) files[join(docs, rel)] = withFixedModule(source(rel), fixed, assets.map);
+  for (const [file, text] of Object.entries(files)) if (typeof text === 'string' && file.endsWith('.html')) files[file] = withFixedAssets(text, fixed);
 
   // The service worker precaches the main pages in every language, the
   // hashed assets and the data; the manifest keeps the SHA-256 of every

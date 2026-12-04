@@ -3,9 +3,9 @@
 // jsDelivr (glyphfox-universe), icon sets load on demand per set
 // (@iconify-json/<prefix> on jsDelivr), only for the cells on screen.
 
-import { $, $$, copy, codeBlock, lang, siteRoot, t } from '../assets/js/app.js';
-import * as U from './runtime.js';
-import { createGallery } from './gallery.js';
+import { $, $$, copy, codeBlock, lang, siteRoot, t } from '../assets/js/bundle/app.EAF6U77Z.js';
+import * as U from './runtime.js?v=d52ff2cae3';
+import { createGallery } from './gallery.js?v=d52ff2cae3';
 
 const params = new URLSearchParams(location.search);
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);

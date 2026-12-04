@@ -4,8 +4,8 @@
 // style, which renders through the glyphfox engine where the drawing allows),
 // hover motion, and a compare view of 2 to 4 sets side by side.
 
-import { gf, lang, t } from '../assets/js/app.js';
-import * as U from './runtime.js';
+import { gf, lang, t } from '../assets/js/bundle/app.EAF6U77Z.js';
+import * as U from './runtime.js?v=d52ff2cae3';
 
 const KIND_ORDER = ['public-domain', 'permissive', 'attribution', 'share-alike'];
 const STYLE_NAMES = ['outline', 'solid', 'duotone', 'color'];

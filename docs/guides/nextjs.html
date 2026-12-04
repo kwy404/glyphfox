@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/nextjs.png">
 <meta name="twitter:image:alt" content="Icons in Next.js: glyphfox">
 <link rel="stylesheet" href="../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kwy404.github.io/glyphfox/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/guides/"},{"@type":"ListItem","position":3,"name":"Next.js","item":"https://kwy404.github.io/glyphfox/guides/nextjs.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need transpilePackages for glyphfox?","acceptedAnswer":{"@type":"Answer","text":"No. The package ships plain JavaScript in ESM and CommonJS with type declarations, so Next.js resolves and bundles it like any compiled dependency."}},{"@type":"Question","name":"Can I use the glyph-fox web component in Next.js?","acceptedAnswer":{"@type":"Answer","text":"Yes, import glyphfox/web from a Client Component. The module is safe to evaluate during server rendering, but a custom element only draws once the browser upgrades it, so the server HTML has an empty element where the icon will be. In a React app the components are the better fit because their SVG is in the server HTML; the web components guide covers the element."}}]}</script>
 </head>
@@ -333,6 +333,6 @@ registerIcons([iconSettings, iconUsers]);
     </div>
   </div>
 </footer>
-<script type="module" src="page.js"></script>
+<script type="module" src="page.js?v=d52ff2cae3"></script>
 </body>
 </html>

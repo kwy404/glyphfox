@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/tree-shaking.png">
 <meta name="twitter:image:alt" content="Tree shaking icons: glyphfox">
 <link rel="stylesheet" href="../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kwy404.github.io/glyphfox/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/guides/"},{"@type":"ListItem","position":3,"name":"Tree shaking","item":"https://kwy404.github.io/glyphfox/guides/tree-shaking.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why does my build output contain hundreds of tiny files?","acceptedAnswer":{"@type":"Answer","text":"With webpack or esbuild, they are the lazy chunks of the on demand loader, one per icon, prepared because a name could be requested as a string at runtime. They stay on the server unless a page renders a name that was not imported, so they cost nothing for users. Registering your names with registerIcons means they are never requested. A Vite production build does not create them, as explained in icons requested by name."}},{"@type":"Question","name":"How much does each extra icon cost?","acceptedAnswer":{"@type":"Answer","text":"In the measurement above, about 0.2 KB gzip per icon on top of the shared runtime of roughly 28 KB gzip. The runtime is paid once, so the second icon is much cheaper than the first."}}]}</script>
 </head>
@@ -263,6 +263,6 @@ grep <span class="tok-a">-ohE</span> <span class="tok-s">'name:["`][a-z0-9-]+["`
     </div>
   </div>
 </footer>
-<script type="module" src="page.js"></script>
+<script type="module" src="page.js?v=d52ff2cae3"></script>
 </body>
 </html>

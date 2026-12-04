@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/animated-icons.png">
 <meta name="twitter:image:alt" content="Icônes animées: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://kwy404.github.io/glyphfox/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/fr/guides/"},{"@type":"ListItem","position":3,"name":"Icônes animées","item":"https://kwy404.github.io/glyphfox/fr/guides/animated-icons.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Les icônes animées nécessitent-elles JavaScript ?","acceptedAnswer":{"@type":"Answer","text":"Pas les états vivants : le CSS se trouve dans le SVG, si bien qu'une icône rendue côté serveur ou statique s'anime au montage et au survol sans aucun script. Le morph en CSS pur de toSvg fonctionne lui aussi sans framework. Les morphs des composants, comme MorphIcon, utilisent JavaScript pour calculer les images."}},{"@type":"Question","name":"Une icône peut-elle se transformer et jouer un préréglage en même temps ?","acceptedAnswer":{"@type":"Answer","text":"Oui. animate et morphTo sont des props indépendantes, si bien qu'un cœur peut jouer l'animation pop au clic tout en se transformant en cœur plein : \u003cHeartIcon animate=\"pop\" morphTo=\"heart/solid\" trigger=\"click\" />."}}]}</script>
 </head>
@@ -361,6 +361,6 @@ registerIcons([iconPlay, iconPause]);
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

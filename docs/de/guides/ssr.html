@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/ssr.png">
 <meta name="twitter:image:alt" content="Serverseitiges Rendering: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://kwy404.github.io/glyphfox/de/"},{"@type":"ListItem","position":2,"name":"Leitfäden","item":"https://kwy404.github.io/glyphfox/de/guides/"},{"@type":"ListItem","position":3,"name":"Serverseitiges Rendering","item":"https://kwy404.github.io/glyphfox/de/guides/ssr.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Funktionieren die React-Komponenten in React Server Components?","acceptedAnswer":{"@type":"Answer","text":"Nicht direkt: Sie verwenden Hooks und brauchen daher eine Client-Boundary. In einer Server Component können Sie die Ausgabe von toSvg oder renderToString mit dangerouslySetInnerHTML rendern und liefern für das Icon kein JavaScript aus. Der Next.js-Leitfaden zeigt beides."}},{"@type":"Question","name":"Warum ist mein Icon im Server-HTML leer?","acceptedAnswer":{"@type":"Answer","text":"Es wird per Name gerendert, über Icon, morphTo, Fusion oder MorphIcon, und seine Daten waren beim Rendern auf dem Server nicht registriert. Rufen Sie registerIcons mit den Daten-Exports in einem Modul auf, das beide Einstiegspunkte importieren."}}]}</script>
 </head>
@@ -300,6 +300,6 @@ app.listen(<span class="tok-n">3000</span>);</pre></div>
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

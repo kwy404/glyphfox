@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/vue.png">
 <meta name="twitter:image:alt" content="Icons in Vue 3: glyphfox">
 <link rel="stylesheet" href="../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kwy404.github.io/glyphfox/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/guides/"},{"@type":"ListItem","position":3,"name":"Vue","item":"https://kwy404.github.io/glyphfox/guides/vue.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does glyphfox work with Vue 2?","acceptedAnswer":{"@type":"Answer","text":"The components need Vue 3.2 or newer. In a Vue 2 app, use the \u003cglyph-fox> web component, which takes the same props as attributes; add glyph-fox to Vue.config.ignoredElements so Vue leaves the tag alone. See the web components guide."}},{"@type":"Question","name":"Can I use the components with the Options API?","acceptedAnswer":{"@type":"Answer","text":"Yes. They are regular components: list them in components: { HomeIcon } and use them in the template. useMorph is a composable, so it belongs in setup()."}},{"@type":"Question","name":"Can my own SVG icons get the same props?","acceptedAnswer":{"@type":"Answer","text":"Yes. createIcon({ name, body, tags, categories }) from glyphfox/vue turns icon data into a component, where body is the inner markup of a 24 by 24 stroke icon. Run your SVG through Fox-ify in the studio first, so it follows the grid, stroke and padding rules that weight and the other axes rely on."}}]}</script>
 </head>
@@ -394,6 +394,6 @@ declare module <span class="tok-s">'vue'</span> {
     </div>
   </div>
 </footer>
-<script type="module" src="page.js"></script>
+<script type="module" src="page.js?v=d52ff2cae3"></script>
 </body>
 </html>

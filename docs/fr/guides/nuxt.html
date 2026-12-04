@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/nuxt.png">
 <meta name="twitter:image:alt" content="Icônes dans Nuxt: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://kwy404.github.io/glyphfox/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/fr/guides/"},{"@type":"ListItem","position":3,"name":"Nuxt","item":"https://kwy404.github.io/glyphfox/fr/guides/nuxt.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ai-je besoin d'un module Nuxt pour glyphfox ?","acceptedAnswer":{"@type":"Answer","text":"Non. Importez les composants depuis glyphfox/vue là où vous les utilisez, ou enregistrez un ensemble partagé dans un plugin. Un module n'apporterait que l'enregistrement global, qu'un plugin de dix lignes vous offre déjà, sans masquer les icônes qui se retrouvent dans le bundle."}},{"@type":"Question","name":"Est-ce compatible avec nuxt generate et les routes prérendues ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le prérendu exécute le même rendu côté serveur au moment du build : les fichiers HTML générés contiennent donc le balisage svg. La règle d'enregistrement est la même : un nom que le build ne peut pas résoudre est écrit sous forme de svg vide."}}]}</script>
 </head>
@@ -325,6 +325,6 @@ registerIcons([menu, x, moon, cloud, lock]);
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

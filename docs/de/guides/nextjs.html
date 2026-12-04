@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/nextjs.png">
 <meta name="twitter:image:alt" content="Icons in Next.js: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://kwy404.github.io/glyphfox/de/"},{"@type":"ListItem","position":2,"name":"Leitfäden","item":"https://kwy404.github.io/glyphfox/de/guides/"},{"@type":"ListItem","position":3,"name":"Next.js","item":"https://kwy404.github.io/glyphfox/de/guides/nextjs.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Brauche ich transpilePackages für glyphfox?","acceptedAnswer":{"@type":"Answer","text":"Nein. Das Paket liefert reines JavaScript als ESM und CommonJS mit Typdeklarationen, daher löst Next.js es wie jede andere kompilierte Abhängigkeit auf und bündelt es."}},{"@type":"Question","name":"Kann ich die Web Component glyph-fox in Next.js verwenden?","acceptedAnswer":{"@type":"Answer","text":"Ja, importieren Sie glyphfox/web in einer Client Component. Das Modul lässt sich beim serverseitigen Rendering gefahrlos auswerten, aber ein Custom Element zeichnet erst, nachdem der Browser sein Upgrade durchgeführt hat. Das Server-HTML enthält daher an der Stelle des Icons ein leeres Element. In einer React-App sind die Komponenten die bessere Wahl, weil ihr SVG bereits im Server-HTML steht; die Anleitung zu Web Components beschreibt das Element."}}]}</script>
 </head>
@@ -333,6 +333,6 @@ registerIcons([iconSettings, iconUsers]);
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

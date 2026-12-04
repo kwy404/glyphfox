@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/nuxt.png">
 <meta name="twitter:image:alt" content="Icons in Nuxt: glyphfox">
 <link rel="stylesheet" href="../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kwy404.github.io/glyphfox/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/guides/"},{"@type":"ListItem","position":3,"name":"Nuxt","item":"https://kwy404.github.io/glyphfox/guides/nuxt.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do I need a Nuxt module for glyphfox?","acceptedAnswer":{"@type":"Answer","text":"No. Import components from glyphfox/vue where you use them, or register a shared set in a plugin. A module would only add global registration, which a ten line plugin already gives you without hiding which icons end up in the bundle."}},{"@type":"Question","name":"Does it work with nuxt generate and prerendered routes?","acceptedAnswer":{"@type":"Answer","text":"Yes. Prerendering runs the same server render at build time, so the generated HTML files contain the svg markup. The registration rule is the same: a name the build cannot resolve is written as an empty svg."}}]}</script>
 </head>
@@ -325,6 +325,6 @@ registerIcons([menu, x, moon, cloud, lock]);
     </div>
   </div>
 </footer>
-<script type="module" src="page.js"></script>
+<script type="module" src="page.js?v=d52ff2cae3"></script>
 </body>
 </html>

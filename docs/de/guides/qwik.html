@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/qwik.png">
 <meta name="twitter:image:alt" content="Icons in Qwik: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://kwy404.github.io/glyphfox/de/"},{"@type":"ListItem","position":2,"name":"Leitfäden","item":"https://kwy404.github.io/glyphfox/de/guides/"},{"@type":"ListItem","position":3,"name":"Qwik","item":"https://kwy404.github.io/glyphfox/de/guides/qwik.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Liefern serverseitig gerenderte Icons wirklich kein JavaScript aus?","acceptedAnswer":{"@type":"Answer","text":"Ja, solange die Komponente, die sie rendert, im Browser nicht erneut rendert. Das HTML enthält reines SVG, und Presets sowie Hover-Morphs sind CSS innerhalb dieses SVG. Nur Komponenten, die erneut rendern, und das Element \u003cglyph-fox> bringen Code in den Browser."}},{"@type":"Question","name":"Kann ich die React-Komponenten über qwikify$ verwenden?","acceptedAnswer":{"@type":"Answer","text":"In qwikify$ verhalten sie sich wie jede andere React-Komponente, allerdings liefert diese Island dann React und die React-Runtime von glyphfox mit aus. Für Icons sind serverseitig gerendertes Markup oder das Element deutlich günstiger."}}]}</script>
 </head>
@@ -349,6 +349,6 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

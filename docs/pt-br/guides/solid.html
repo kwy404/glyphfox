@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/solid.png">
 <meta name="twitter:image:alt" content="Ícones no SolidJS: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://kwy404.github.io/glyphfox/pt-br/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://kwy404.github.io/glyphfox/pt-br/guides/"},{"@type":"ListItem","position":3,"name":"Solid","item":"https://kwy404.github.io/glyphfox/pt-br/guides/solid.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Existe um pacote glyphfox para Solid?","acceptedAnswer":{"@type":"Answer","text":"Ainda não. As duas abordagens desta página usam o que o pacote glyphfox já traz hoje: o custom element e o renderizador do core, que é a base dos pacotes de React, Vue e Svelte."}},{"@type":"Question","name":"Os ícones se atualizam quando um signal muda?","acceptedAnswer":{"@type":"Answer","text":"Sim. Com o elemento, faça o binding via attr: e o elemento se redesenha a cada mudança de atributo, com morph quando o atributo morph está definido. Com o componente Glyph, o efeito por trás de innerHTML rastreia as props que o renderizador lê e reescreve a marcação."}}]}</script>
 </head>
@@ -355,6 +355,6 @@ declare module <span class="tok-s">'solid-js'</span> {
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/solid.png">
 <meta name="twitter:image:alt" content="Icons in SolidJS: glyphfox">
 <link rel="stylesheet" href="../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kwy404.github.io/glyphfox/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/guides/"},{"@type":"ListItem","position":3,"name":"Solid","item":"https://kwy404.github.io/glyphfox/guides/solid.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is there a glyphfox package for Solid?","acceptedAnswer":{"@type":"Answer","text":"Not yet. Both approaches on this page use what the glyphfox package ships today: the custom element, and the core renderer that the React, Vue and Svelte packages are built on."}},{"@type":"Question","name":"Do icons update when a signal changes?","acceptedAnswer":{"@type":"Answer","text":"Yes. With the element, bind through attr: and the element redraws on each attribute change, with a morph when the morph attribute is set. With the Glyph component, the effect behind innerHTML tracks the props that the renderer reads and rewrites the markup."}}]}</script>
 </head>
@@ -355,6 +355,6 @@ declare module <span class="tok-s">'solid-js'</span> {
     </div>
   </div>
 </footer>
-<script type="module" src="page.js"></script>
+<script type="module" src="page.js?v=d52ff2cae3"></script>
 </body>
 </html>

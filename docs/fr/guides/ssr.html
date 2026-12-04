@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/ssr.png">
 <meta name="twitter:image:alt" content="Rendu côté serveur: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://kwy404.github.io/glyphfox/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/fr/guides/"},{"@type":"ListItem","position":3,"name":"Rendu côté serveur","item":"https://kwy404.github.io/glyphfox/fr/guides/ssr.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Les composants React fonctionnent-ils dans les React Server Components ?","acceptedAnswer":{"@type":"Answer","text":"Pas directement : ils utilisent des hooks et ont donc besoin d'une frontière client. Dans un Server Component, vous pouvez rendre la sortie de toSvg ou de renderToString avec dangerouslySetInnerHTML, sans livrer de JavaScript pour l'icône. Le guide Next.js présente les deux approches."}},{"@type":"Question","name":"Pourquoi mon icône est-elle vide dans le HTML du serveur ?","acceptedAnswer":{"@type":"Answer","text":"Elle est rendue par son nom, via Icon, morphTo, Fusion ou MorphIcon, et ses données n'étaient pas enregistrées au moment du rendu serveur. Appelez registerIcons avec les exports de données dans un module importé par les deux points d'entrée."}}]}</script>
 </head>
@@ -300,6 +300,6 @@ app.listen(<span class="tok-n">3000</span>);</pre></div>
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/nextjs.png">
 <meta name="twitter:image:alt" content="Icônes dans Next.js: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://kwy404.github.io/glyphfox/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/fr/guides/"},{"@type":"ListItem","position":3,"name":"Next.js","item":"https://kwy404.github.io/glyphfox/fr/guides/nextjs.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Ai-je besoin de transpilePackages pour glyphfox ?","acceptedAnswer":{"@type":"Answer","text":"Non. Le paquet fournit du JavaScript standard en ESM et en CommonJS avec ses déclarations de types, si bien que Next.js le résout et l'intègre au bundle comme n'importe quelle dépendance compilée."}},{"@type":"Question","name":"Puis-je utiliser le web component glyph-fox dans Next.js ?","acceptedAnswer":{"@type":"Answer","text":"Oui, importez glyphfox/web depuis un Client Component. Le module peut être évalué sans risque pendant le rendu côté serveur, mais un élément personnalisé ne se dessine qu'une fois mis à niveau par le navigateur : le HTML du serveur contient donc un élément vide à l'emplacement de l'icône. Dans une application React, les composants sont mieux adaptés, car leur SVG figure dans le HTML du serveur ; le guide des web components présente l'élément."}}]}</script>
 </head>
@@ -333,6 +333,6 @@ registerIcons([iconSettings, iconUsers]);
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

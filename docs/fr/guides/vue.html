@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/vue.png">
 <meta name="twitter:image:alt" content="Icônes Vue 3: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://kwy404.github.io/glyphfox/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/fr/guides/"},{"@type":"ListItem","position":3,"name":"Vue","item":"https://kwy404.github.io/glyphfox/fr/guides/vue.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"glyphfox fonctionne-t-il avec Vue 2 ?","acceptedAnswer":{"@type":"Answer","text":"Les composants nécessitent Vue 3.2 ou plus récent. Dans une application Vue 2, utilisez le web component \u003cglyph-fox>, qui accepte les mêmes props sous forme d'attributs ; ajoutez glyph-fox à Vue.config.ignoredElements pour que Vue ne touche pas à la balise. Consultez le guide des web components."}},{"@type":"Question","name":"Puis-je utiliser les composants avec l'Options API ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Ce sont des composants classiques : déclarez-les dans components: { HomeIcon } et utilisez-les dans le template. useMorph est un composable : sa place est donc dans setup()."}},{"@type":"Question","name":"Mes propres icônes SVG peuvent-elles avoir les mêmes props ?","acceptedAnswer":{"@type":"Answer","text":"Oui. createIcon({ name, body, tags, categories }), exportée par glyphfox/vue, transforme des données d'icône en composant, body étant le balisage interne d'une icône au trait de 24 sur 24. Passez d'abord votre SVG dans Fox-ify, dans le Studio, pour qu'il respecte les règles de grille, de trait et de padding sur lesquelles reposent l'épaisseur et les autres axes."}}]}</script>
 </head>
@@ -394,6 +394,6 @@ declare module <span class="tok-s">'vue'</span> {
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

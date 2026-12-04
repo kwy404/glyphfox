@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/html-cdn.png">
 <meta name="twitter:image:alt" content="Icons in plain HTML from a CDN: glyphfox">
 <link rel="stylesheet" href="../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kwy404.github.io/glyphfox/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/guides/"},{"@type":"ListItem","position":3,"name":"HTML and CDN","item":"https://kwy404.github.io/glyphfox/guides/html-cdn.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I use the element or data-glyph placeholders?","acceptedAnswer":{"@type":"Answer","text":"Placeholders for icons that never change after load: they turn into plain inline SVG with no live element behind them. The element for icons that switch names, morph, or react to hover, click or state. Both come from the same script and can be mixed on one page."}},{"@type":"Question","name":"Does it work with HTML swapped in later, for example by htmx?","acceptedAnswer":{"@type":"Answer","text":"Yes. The runtime observes the whole document, so placeholders inside inserted HTML are replaced as they arrive, and \u003cglyph-fox> elements upgrade on insertion because the element is defined for the page."}}]}</script>
 </head>
@@ -321,6 +321,6 @@ document.documentElement.style.setProperty(<span class="tok-s">'--icon-check'</s
     </div>
   </div>
 </footer>
-<script type="module" src="page.js"></script>
+<script type="module" src="page.js?v=d52ff2cae3"></script>
 </body>
 </html>

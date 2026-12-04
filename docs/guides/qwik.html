@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/qwik.png">
 <meta name="twitter:image:alt" content="Icons in Qwik: glyphfox">
 <link rel="stylesheet" href="../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kwy404.github.io/glyphfox/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/guides/"},{"@type":"ListItem","position":3,"name":"Qwik","item":"https://kwy404.github.io/glyphfox/guides/qwik.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do server rendered icons really ship no JavaScript?","acceptedAnswer":{"@type":"Answer","text":"Yes, as long as the component that renders them does not render again in the browser. The HTML holds plain SVG, and presets and hover morphs are CSS inside that SVG. Only components that render again, and the \u003cglyph-fox> element, bring code to the browser."}},{"@type":"Question","name":"Can I use the React components through qwikify$?","acceptedAnswer":{"@type":"Answer","text":"They behave like any React component inside qwikify$, but that island then ships React and the glyphfox React runtime. For icons, server rendered markup or the element costs far less."}}]}</script>
 </head>
@@ -349,6 +349,6 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
     </div>
   </div>
 </footer>
-<script type="module" src="page.js"></script>
+<script type="module" src="page.js?v=d52ff2cae3"></script>
 </body>
 </html>

@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/react.png">
 <meta name="twitter:image:alt" content="Ícones React: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://kwy404.github.io/glyphfox/pt-br/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://kwy404.github.io/glyphfox/pt-br/guides/"},{"@type":"ListItem","position":3,"name":"React","item":"https://kwy404.github.io/glyphfox/pt-br/guides/react.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Posso usar meus próprios ícones com as mesmas props?","acceptedAnswer":{"@type":"Answer","text":"Sim. createIcon(data), de glyphfox/react, recebe dados de ícone (name, body, tags, categories) e devolve um componente com todas as props compartilhadas, incluindo peso, os estilos duotone e solid, modificadores e morph. Desenhe o ícone no editor do estúdio ou converta um SVG existente com o Fox-ify, para que ele siga as mesmas regras de grade e de traço."}},{"@type":"Question","name":"Como definir um tamanho ou peso padrão para todos os ícones?","acceptedAnswer":{"@type":"Answer","text":"O pacote React não tem provider, então o caminho mais comum é um wrapper pequeno, como const NavIcon = (props) => \u003cIcon size={20} weight={1.75} {...props} />. A cor não exige nada: os ícones seguem o color do CSS do elemento pai."}}]}</script>
 </head>
@@ -371,6 +371,6 @@ registerIcons([iconSettings, iconFile, iconCloud, iconLock]);</pre></div>
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

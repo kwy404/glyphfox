@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/qwik.png">
 <meta name="twitter:image:alt" content="Ícones no Qwik: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://kwy404.github.io/glyphfox/pt-br/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://kwy404.github.io/glyphfox/pt-br/guides/"},{"@type":"ListItem","position":3,"name":"Qwik","item":"https://kwy404.github.io/glyphfox/pt-br/guides/qwik.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Os ícones renderizados no servidor realmente não enviam JavaScript?","acceptedAnswer":{"@type":"Answer","text":"Sim, desde que o componente que os renderiza não renderize de novo no navegador. O HTML traz SVG puro, e presets e morphs no hover são CSS dentro desse SVG. Só os componentes que renderizam de novo e o elemento \u003cglyph-fox> levam código para o navegador."}},{"@type":"Question","name":"Posso usar os componentes React com qwikify$?","acceptedAnswer":{"@type":"Answer","text":"Eles se comportam como qualquer componente React dentro de qwikify$, mas essa ilha passa a enviar o React e o runtime React do glyphfox. Para ícones, a marcação renderizada no servidor ou o elemento custam bem menos."}}]}</script>
 </head>
@@ -349,6 +349,6 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

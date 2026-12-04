@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/nuxt.png">
 <meta name="twitter:image:alt" content="Icons in Nuxt: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://kwy404.github.io/glyphfox/de/"},{"@type":"ListItem","position":2,"name":"Leitfäden","item":"https://kwy404.github.io/glyphfox/de/guides/"},{"@type":"ListItem","position":3,"name":"Nuxt","item":"https://kwy404.github.io/glyphfox/de/guides/nuxt.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Brauche ich ein Nuxt-Modul für glyphfox?","acceptedAnswer":{"@type":"Answer","text":"Nein. Importieren Sie die Komponenten aus glyphfox/vue dort, wo Sie sie verwenden, oder registrieren Sie einen gemeinsamen Satz in einem Plugin. Ein Modul würde lediglich die globale Registrierung ergänzen, und die bietet Ihnen bereits ein zehnzeiliges Plugin, ohne zu verschleiern, welche Icons im Bundle landen."}},{"@type":"Question","name":"Funktioniert das mit nuxt generate und vorgerenderten Routen?","acceptedAnswer":{"@type":"Answer","text":"Ja. Beim Prerendering läuft dasselbe serverseitige Rendering zur Build-Zeit, daher enthalten die erzeugten HTML-Dateien das SVG-Markup. Für die Registrierung gilt dieselbe Regel: Ein Name, den der Build nicht auflösen kann, wird als leeres SVG geschrieben."}}]}</script>
 </head>
@@ -325,6 +325,6 @@ registerIcons([menu, x, moon, cloud, lock]);
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

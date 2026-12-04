@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/qwik.png">
 <meta name="twitter:image:alt" content="Iconos en Qwik: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://kwy404.github.io/glyphfox/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://kwy404.github.io/glyphfox/es/guides/"},{"@type":"ListItem","position":3,"name":"Qwik","item":"https://kwy404.github.io/glyphfox/es/guides/qwik.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿De verdad los iconos renderizados en el servidor no envían nada de JavaScript?","acceptedAnswer":{"@type":"Answer","text":"Sí, siempre que el componente que los renderiza no se vuelva a renderizar en el navegador. El HTML contiene SVG puro, y los presets y los morphs al pasar el cursor son CSS dentro de ese SVG. Solo los componentes que se vuelven a renderizar, y el elemento \u003cglyph-fox>, llevan código al navegador."}},{"@type":"Question","name":"¿Puedo usar los componentes de React mediante qwikify$?","acceptedAnswer":{"@type":"Answer","text":"Se comportan como cualquier componente de React dentro de qwikify$, pero entonces esa isla envía React y el runtime de React de glyphfox. Para iconos, el marcado renderizado en el servidor o el elemento cuestan mucho menos."}}]}</script>
 </head>
@@ -349,6 +349,6 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

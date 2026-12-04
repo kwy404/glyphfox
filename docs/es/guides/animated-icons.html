@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/animated-icons.png">
 <meta name="twitter:image:alt" content="Iconos animados: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://kwy404.github.io/glyphfox/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://kwy404.github.io/glyphfox/es/guides/"},{"@type":"ListItem","position":3,"name":"Iconos animados","item":"https://kwy404.github.io/glyphfox/es/guides/animated-icons.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Los iconos animados necesitan JavaScript?","acceptedAnswer":{"@type":"Answer","text":"Los estados vivos no: el CSS está dentro del SVG, así que un icono estático o renderizado en el servidor se anima al montarse y al pasar el puntero sin ningún script. El morph solo con CSS de toSvg también funciona sin framework. Los morphs de componentes como MorphIcon usan JavaScript para calcular los fotogramas."}},{"@type":"Question","name":"¿Un icono puede transformarse y reproducir un preset a la vez?","acceptedAnswer":{"@type":"Answer","text":"Sí. animate y morphTo son props independientes, así que un corazón puede reproducir pop con un clic mientras se transforma a su estilo sólido: \u003cHeartIcon animate=\"pop\" morphTo=\"heart/solid\" trigger=\"click\" />."}}]}</script>
 </head>
@@ -361,6 +361,6 @@ registerIcons([iconPlay, iconPause]);
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/react.png">
 <meta name="twitter:image:alt" content="Icônes React: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://kwy404.github.io/glyphfox/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/fr/guides/"},{"@type":"ListItem","position":3,"name":"React","item":"https://kwy404.github.io/glyphfox/fr/guides/react.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Puis-je utiliser mes propres icônes avec les mêmes props ?","acceptedAnswer":{"@type":"Answer","text":"Oui. createIcon(data), exportée par glyphfox/react, prend des données d'icône (name, body, tags, categories) et renvoie un composant doté de toutes les props communes, y compris l'épaisseur, les styles duotone et solid, les modificateurs et le morph. Dessinez l'icône dans l'éditeur du Studio ou convertissez un SVG existant avec Fox-ify, pour que l'icône respecte les mêmes règles de grille et de trait."}},{"@type":"Question","name":"Comment définir une taille ou une épaisseur par défaut pour toutes les icônes ?","acceptedAnswer":{"@type":"Answer","text":"Le package React n'a pas de provider : la méthode habituelle consiste donc à écrire un petit wrapper comme const NavIcon = (props) => \u003cIcon size={20} weight={1.75} {...props} />. La couleur ne demande rien : les icônes suivent la propriété CSS color de leur parent."}}]}</script>
 </head>
@@ -371,6 +371,6 @@ registerIcons([iconSettings, iconFile, iconCloud, iconLock]);</pre></div>
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

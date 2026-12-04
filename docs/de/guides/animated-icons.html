@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/animated-icons.png">
 <meta name="twitter:image:alt" content="Animierte Icons: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://kwy404.github.io/glyphfox/de/"},{"@type":"ListItem","position":2,"name":"Leitfäden","item":"https://kwy404.github.io/glyphfox/de/guides/"},{"@type":"ListItem","position":3,"name":"Animierte Icons","item":"https://kwy404.github.io/glyphfox/de/guides/animated-icons.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Brauchen animierte Icons JavaScript?","acceptedAnswer":{"@type":"Answer","text":"Lebendige Zustände nicht: Das CSS steckt im SVG, daher wird ein serverseitig gerendertes oder statisches Icon beim Mounten und beim Hovern ganz ohne Skript animiert. Auch der reine CSS-Morph aus toSvg läuft ohne Framework. Komponenten-Morphs wie MorphIcon berechnen die Frames mit JavaScript."}},{"@type":"Question","name":"Kann ein Icon gleichzeitig morphen und ein Preset abspielen?","acceptedAnswer":{"@type":"Answer","text":"Ja. animate und morphTo sind voneinander unabhängige Props. So kann ein Herz beim Klick mit pop aufspringen, während es in den Solid-Stil morpht: \u003cHeartIcon animate=\"pop\" morphTo=\"heart/solid\" trigger=\"click\" />."}}]}</script>
 </head>
@@ -361,6 +361,6 @@ registerIcons([iconPlay, iconPause]);
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

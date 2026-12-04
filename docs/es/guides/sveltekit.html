@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/sveltekit.png">
 <meta name="twitter:image:alt" content="Iconos en SvelteKit: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://kwy404.github.io/glyphfox/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://kwy404.github.io/glyphfox/es/guides/"},{"@type":"ListItem","position":3,"name":"SvelteKit","item":"https://kwy404.github.io/glyphfox/es/guides/sveltekit.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Puedo prerenderizar cada icono como un archivo SVG?","acceptedAnswer":{"@type":"Answer","text":"Sí. Devuelve iconNames.map((name) => ({ name })) desde entries en el endpoint anterior, y la compilación escribe un archivo por icono en /icons/. Cada archivo ocupa unos cientos de bytes."}},{"@type":"Question","name":"¿Funcionan los iconos en páginas con csr = false?","acceptedAnswer":{"@type":"Answer","text":"Sí. El servidor escribe el svg en el HTML, y las animaciones de los estados vivos se siguen reproduciendo porque son CSS dentro del svg. Los morphs y los disparadores de clic y hover necesitan JavaScript, así que se quedan en su primer fotograma."}}]}</script>
 </head>
@@ -337,6 +337,6 @@ registerIcons([menu, x, moon, file]);</pre></div>
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

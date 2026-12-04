@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/tree-shaking.png">
 <meta name="twitter:image:alt" content="Tree shaking des icônes: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://kwy404.github.io/glyphfox/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/fr/guides/"},{"@type":"ListItem","position":3,"name":"Tree shaking","item":"https://kwy404.github.io/glyphfox/fr/guides/tree-shaking.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Pourquoi la sortie de mon build contient-elle des centaines de petits fichiers ?","acceptedAnswer":{"@type":"Answer","text":"Avec webpack ou esbuild, ce sont les chunks différés du chargeur à la demande, un par icône, préparés parce qu'un nom pourrait être demandé sous forme de chaîne à l'exécution. Ils restent sur le serveur tant qu'aucune page n'affiche un nom non importé : ils ne coûtent donc rien aux utilisateurs. Si vous enregistrez vos noms avec registerIcons, ils ne sont jamais demandés. Un build de production Vite ne les crée pas, comme l'explique la section Icônes demandées par nom."}},{"@type":"Question","name":"Combien coûte chaque icône supplémentaire ?","acceptedAnswer":{"@type":"Answer","text":"Dans la mesure ci-dessus, environ 0,2 Ko gzip par icône, en plus du runtime commun qui pèse près de 28 Ko gzip. Le runtime n'est payé qu'une fois : la deuxième icône coûte donc bien moins cher que la première."}}]}</script>
 </head>
@@ -263,6 +263,6 @@ grep <span class="tok-a">-ohE</span> <span class="tok-s">'name:["`][a-z0-9-]+["`
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

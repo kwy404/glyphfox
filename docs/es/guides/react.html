@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/react.png">
 <meta name="twitter:image:alt" content="Iconos para React: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://kwy404.github.io/glyphfox/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://kwy404.github.io/glyphfox/es/guides/"},{"@type":"ListItem","position":3,"name":"React","item":"https://kwy404.github.io/glyphfox/es/guides/react.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Puedo usar mis propios iconos con las mismas props?","acceptedAnswer":{"@type":"Answer","text":"Sí. createIcon(data) de glyphfox/react recibe datos de icono (name, body, tags, categories) y devuelve un componente con todas las props compartidas, incluidos el peso, los estilos duotone y solid, los modificadores y el morph. Dibuja el icono en el editor del Estudio o convierte un SVG existente con Fox-ify para que siga las mismas reglas de cuadrícula y trazo."}},{"@type":"Question","name":"¿Cómo defino un tamaño o un peso predeterminado para todos los iconos?","acceptedAnswer":{"@type":"Answer","text":"El paquete de React no tiene proveedor, así que lo habitual es un pequeño componente envoltorio como const NavIcon = (props) => \u003cIcon size={20} weight={1.75} {...props} />. El color no necesita nada: los iconos siguen el color CSS de su elemento padre."}}]}</script>
 </head>
@@ -371,6 +371,6 @@ registerIcons([iconSettings, iconFile, iconCloud, iconLock]);</pre></div>
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

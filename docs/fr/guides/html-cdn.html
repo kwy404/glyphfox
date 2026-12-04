@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/html-cdn.png">
 <meta name="twitter:image:alt" content="Icônes en HTML pur depuis un CDN: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://kwy404.github.io/glyphfox/fr/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/fr/guides/"},{"@type":"ListItem","position":3,"name":"HTML et CDN","item":"https://kwy404.github.io/glyphfox/fr/guides/html-cdn.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Faut-il utiliser l'élément ou les placeholders data-glyph ?","acceptedAnswer":{"@type":"Answer","text":"Les placeholders pour les icônes qui ne changent jamais après le chargement : ils deviennent du simple SVG inline, sans élément dynamique derrière eux. L'élément pour les icônes qui changent de nom, se transforment ou réagissent au survol, au clic ou à un état. Les deux proviennent du même script et peuvent cohabiter sur une même page."}},{"@type":"Question","name":"Est-ce que cela fonctionne avec du HTML inséré plus tard, par exemple par htmx ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Le runtime observe tout le document : les placeholders contenus dans le HTML inséré sont donc remplacés dès leur arrivée, et les éléments \u003cglyph-fox> sont mis à niveau dès leur insertion, puisque l'élément est défini pour la page."}}]}</script>
 </head>
@@ -321,6 +321,6 @@ document.documentElement.style.setProperty(<span class="tok-s">'--icon-check'</s
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

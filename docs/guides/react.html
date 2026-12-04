@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/react.png">
 <meta name="twitter:image:alt" content="React icons: glyphfox">
 <link rel="stylesheet" href="../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kwy404.github.io/glyphfox/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/guides/"},{"@type":"ListItem","position":3,"name":"React","item":"https://kwy404.github.io/glyphfox/guides/react.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I use my own icons with the same props?","acceptedAnswer":{"@type":"Answer","text":"Yes. createIcon(data) from glyphfox/react takes icon data (name, body, tags, categories) and returns a component with every shared prop, including weight, the duotone and solid styles, modifiers and morphing. Draw the icon in the studio editor or convert an existing SVG with Fox-ify so it follows the same grid and stroke rules."}},{"@type":"Question","name":"How do I set a default size or weight for every icon?","acceptedAnswer":{"@type":"Answer","text":"The React package has no provider, so the usual way is a small wrapper such as const NavIcon = (props) => \u003cIcon size={20} weight={1.75} {...props} />. Color needs nothing: icons follow the CSS color of their parent."}}]}</script>
 </head>
@@ -371,6 +371,6 @@ registerIcons([iconSettings, iconFile, iconCloud, iconLock]);</pre></div>
     </div>
   </div>
 </footer>
-<script type="module" src="page.js"></script>
+<script type="module" src="page.js?v=d52ff2cae3"></script>
 </body>
 </html>

@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/vue.png">
 <meta name="twitter:image:alt" content="Iconos en Vue 3: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://kwy404.github.io/glyphfox/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://kwy404.github.io/glyphfox/es/guides/"},{"@type":"ListItem","position":3,"name":"Vue","item":"https://kwy404.github.io/glyphfox/es/guides/vue.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Funciona glyphfox con Vue 2?","acceptedAnswer":{"@type":"Answer","text":"Los componentes necesitan Vue 3.2 o posterior. En una aplicación con Vue 2, usa el web component \u003cglyph-fox>, que acepta las mismas props como atributos; agrega glyph-fox a Vue.config.ignoredElements para que Vue no toque la etiqueta. Consulta la guía de web components."}},{"@type":"Question","name":"¿Puedo usar los componentes con la API de Opciones?","acceptedAnswer":{"@type":"Answer","text":"Sí. Son componentes normales: inclúyelos en components: { HomeIcon } y úsalos en la plantilla. useMorph es un composable, así que va dentro de setup()."}},{"@type":"Question","name":"¿Pueden mis propios iconos SVG tener las mismas props?","acceptedAnswer":{"@type":"Answer","text":"Sí. createIcon({ name, body, tags, categories }) de glyphfox/vue convierte datos de icono en un componente, donde body es el marcado interior de un icono de trazo de 24 por 24. Antes, pasa tu SVG por Fox-ify en el Estudio para que siga las reglas de cuadrícula, trazo y margen interior en las que se basan el peso y los demás ejes."}}]}</script>
 </head>
@@ -394,6 +394,6 @@ declare module <span class="tok-s">'vue'</span> {
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

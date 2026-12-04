@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/vue.png">
 <meta name="twitter:image:alt" content="Icons in Vue 3: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://kwy404.github.io/glyphfox/de/"},{"@type":"ListItem","position":2,"name":"Leitfäden","item":"https://kwy404.github.io/glyphfox/de/guides/"},{"@type":"ListItem","position":3,"name":"Vue","item":"https://kwy404.github.io/glyphfox/de/guides/vue.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Funktioniert glyphfox mit Vue 2?","acceptedAnswer":{"@type":"Answer","text":"Die Komponenten benötigen Vue 3.2 oder neuer. Verwenden Sie in einer Vue-2-App die Web Component \u003cglyph-fox>, die dieselben Props als Attribute akzeptiert; fügen Sie glyph-fox zu Vue.config.ignoredElements hinzu, damit Vue das Tag nicht anrührt. Mehr dazu im Leitfaden zu Web Components."}},{"@type":"Question","name":"Kann ich die Komponenten mit der Options API verwenden?","acceptedAnswer":{"@type":"Answer","text":"Ja. Es sind ganz normale Komponenten: Führen Sie sie in components: { HomeIcon } auf und verwenden Sie sie im Template. useMorph ist ein Composable und gehört daher in setup()."}},{"@type":"Question","name":"Können meine eigenen SVG-Icons dieselben Props erhalten?","acceptedAnswer":{"@type":"Answer","text":"Ja. createIcon({ name, body, tags, categories }) aus glyphfox/vue macht aus Icon-Daten eine Komponente, wobei body das innere Markup eines Strich-Icons im Format 24 mal 24 ist. Lassen Sie Ihr SVG zuerst im Studio durch Fox-ify laufen, damit es die Raster-, Strich- und Padding-Regeln einhält, auf die die Strichstärke und die anderen Achsen angewiesen sind."}}]}</script>
 </head>
@@ -394,6 +394,6 @@ declare module <span class="tok-s">'vue'</span> {
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

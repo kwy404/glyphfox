@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/react.png">
 <meta name="twitter:image:alt" content="React-Icons: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://kwy404.github.io/glyphfox/de/"},{"@type":"ListItem","position":2,"name":"Leitfäden","item":"https://kwy404.github.io/glyphfox/de/guides/"},{"@type":"ListItem","position":3,"name":"React","item":"https://kwy404.github.io/glyphfox/de/guides/react.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Kann ich eigene Icons mit denselben Props verwenden?","acceptedAnswer":{"@type":"Answer","text":"Ja. createIcon(data) aus glyphfox/react nimmt Icon-Daten (name, body, tags, categories) entgegen und gibt eine Komponente mit allen gemeinsamen Props zurück, einschließlich der Strichstärke, des Duotone- und Solid-Stils, der Modifier und des Morphings. Zeichnen Sie das Icon im Studio-Editor, oder konvertieren Sie ein vorhandenes SVG mit Fox-ify, damit es denselben Raster- und Strichregeln folgt."}},{"@type":"Question","name":"Wie lege ich eine Standardgröße oder Standard-Strichstärke für alle Icons fest?","acceptedAnswer":{"@type":"Answer","text":"Das React-Paket hat keinen Provider, daher ist ein kleiner Wrapper der übliche Weg, etwa const NavIcon = (props) => \u003cIcon size={20} weight={1.75} {...props} />. Für die Farbe ist nichts nötig: Icons folgen der CSS-Eigenschaft color ihres Elternelements."}}]}</script>
 </head>
@@ -371,6 +371,6 @@ registerIcons([iconSettings, iconFile, iconCloud, iconLock]);</pre></div>
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

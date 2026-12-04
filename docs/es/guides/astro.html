@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/astro.png">
 <meta name="twitter:image:alt" content="Iconos en Astro: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://kwy404.github.io/glyphfox/es/"},{"@type":"ListItem","position":2,"name":"Guías","item":"https://kwy404.github.io/glyphfox/es/guides/"},{"@type":"ListItem","position":3,"name":"Astro","item":"https://kwy404.github.io/glyphfox/es/guides/astro.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"¿Los iconos renderizados en el frontmatter envían algo de JavaScript?","acceptedAnswer":{"@type":"Answer","text":"No. El frontmatter se ejecuta en el servidor o en tiempo de compilación, y la página recibe SVG puro. Los presets y los morphs al pasar el cursor son CSS dentro de ese SVG. Solo las islas y el custom element añaden código de cliente."}},{"@type":"Question","name":"¿Puedo usar iconos en contenido Markdown o MDX?","acceptedAnswer":{"@type":"Answer","text":"En MDX, importa Icon.astro y úsalo como en cualquier componente. El Markdown normal no puede importar componentes, así que renderiza los iconos en el layout que rodea el contenido, o usa las clases de Tailwind en HTML en bruto donde tu Markdown lo permita."}}]}</script>
 </head>
@@ -344,6 +344,6 @@ registerIcons([menu, x]);
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>

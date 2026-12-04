@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/ssr.png">
 <meta name="twitter:image:alt" content="Server rendering: glyphfox">
 <link rel="stylesheet" href="../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="guides.css">
+<link rel="stylesheet" href="guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://kwy404.github.io/glyphfox/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://kwy404.github.io/glyphfox/guides/"},{"@type":"ListItem","position":3,"name":"Server rendering","item":"https://kwy404.github.io/glyphfox/guides/ssr.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Do the React components work in React Server Components?","acceptedAnswer":{"@type":"Answer","text":"Not directly: they use hooks, so they need a client boundary. In a Server Component you can render toSvg or renderToString output with dangerouslySetInnerHTML and ship no JavaScript for the icon. The Next.js guide shows both."}},{"@type":"Question","name":"Why is my icon empty in the server HTML?","acceptedAnswer":{"@type":"Answer","text":"It is rendered by name, through Icon, morphTo, Fusion or MorphIcon, and its data was not registered when the server rendered. Call registerIcons with the data exports in a module both entries import."}}]}</script>
 </head>
@@ -300,6 +300,6 @@ app.listen(<span class="tok-n">3000</span>);</pre></div>
     </div>
   </div>
 </footer>
-<script type="module" src="page.js"></script>
+<script type="module" src="page.js?v=d52ff2cae3"></script>
 </body>
 </html>

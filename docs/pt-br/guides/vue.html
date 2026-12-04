@@ -39,7 +39,7 @@ if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new 
 <meta name="twitter:image" content="https://kwy404.github.io/glyphfox/guides/social/vue.png">
 <meta name="twitter:image:alt" content="Ícones no Vue 3: glyphfox">
 <link rel="stylesheet" href="../../assets/docs.5f8bf5a0.css">
-<link rel="stylesheet" href="../../guides/guides.css">
+<link rel="stylesheet" href="../../guides/guides.css?v=d52ff2cae3">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://kwy404.github.io/glyphfox/pt-br/"},{"@type":"ListItem","position":2,"name":"Guias","item":"https://kwy404.github.io/glyphfox/pt-br/guides/"},{"@type":"ListItem","position":3,"name":"Vue","item":"https://kwy404.github.io/glyphfox/pt-br/guides/vue.html"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"O glyphfox funciona com Vue 2?","acceptedAnswer":{"@type":"Answer","text":"Os componentes precisam do Vue 3.2 ou mais recente. Num app Vue 2, use o web component \u003cglyph-fox>, que aceita as mesmas props como atributos; adicione glyph-fox a Vue.config.ignoredElements para o Vue não mexer na tag. Veja o guia de web components."}},{"@type":"Question","name":"Posso usar os componentes com a Options API?","acceptedAnswer":{"@type":"Answer","text":"Sim. Eles são componentes comuns: liste-os em components: { HomeIcon } e use no template. useMorph é um composable, então o lugar dele é dentro de setup()."}},{"@type":"Question","name":"Meus próprios ícones SVG podem ter as mesmas props?","acceptedAnswer":{"@type":"Answer","text":"Sim. createIcon({ name, body, tags, categories }), de glyphfox/vue, transforma dados de ícone em um componente, em que body é o markup interno de um ícone de traço de 24 por 24. Antes, passe o seu SVG pelo Fox-ify no estúdio, para que ele siga as regras de grade, traço e margem das quais o peso e os outros eixos dependem."}}]}</script>
 </head>
@@ -394,6 +394,6 @@ declare module <span class="tok-s">'vue'</span> {
     </div>
   </div>
 </footer>
-<script type="module" src="../../guides/page.js"></script>
+<script type="module" src="../../guides/page.js?v=d52ff2cae3"></script>
 </body>
 </html>
