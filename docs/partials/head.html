@@ -13,6 +13,6 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="glyphfox: icons that move, morph and fuse" data-i18n-attr="content:home.meta.title">
 <meta name="twitter:card" content="summary_large_image">
-<script>try{if(localStorage.getItem('gf-theme')==='light')document.documentElement.dataset.theme='light'}catch(e){}
+<script>try{var t=localStorage.getItem('gf-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';var r=document.documentElement;if(t==='light'){r.dataset.theme='light';r.style.colorScheme='light';var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#fbfaf8')}}catch(e){}
 if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new URL('..',document.querySelector('link[rel=icon]').href).pathname;navigator.serviceWorker.register(gfBase+'sw.js',{scope:gfBase}).catch(function(){})}catch(e){}}</script>
 <!--lang:strings--><!--/lang-->
