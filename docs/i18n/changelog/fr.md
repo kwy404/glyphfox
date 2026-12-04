@@ -2,6 +2,21 @@
 
 Tous les changements notables de glyphfox sont consignés ici. Le format suit [Keep a Changelog](https://keepachangelog.com/fr/1.1.0/) et le projet applique la [gestion sémantique de version](https://semver.org/lang/fr/).
 
+## [1.4.0] - 2026-12-04
+
+### Ajouts
+
+- Le site a un nouveau design : un atelier d'impression risographique. Chaque section est imprimée en deux ou trois encres, les titres sortent hors repérage et se recalent quand le pointeur approche, les icônes s'enfoncent comme des tampons, et Fenn est une impression en papier découpé sur la page d'accueil, la page 404 et les bannières. Le design est décrit dans `docs/DESIGN.md`.
+- Les tambours d'encre de l'en-tête changent l'encre de tout le site (orange, rose, bleu, tournesol ou sarcelle) pour la session. Ils forment un groupe de boutons radio qui fonctionne avec les flèches du clavier.
+- Le site n'a plus de contrôles par défaut du navigateur : les selects ouvrent une liste, les champs de couleur ouvrent un sélecteur d'encres avec une bande de teinte et un champ hex, les champs numériques ont des boutons de pas, et les cases à cocher, les curseurs, les champs de fichier et les barres de défilement sont dessinés à l'encre. Les contrôles natifs restent dans la page, donc chaque outil fonctionne comme avant, et les nouveaux suivent les modèles WAI-ARIA de leur rôle. Ils tournent avec Voodoo.js.
+- `npm run art:png` génère les bannières du README, l'aperçu social et l'image Open Graph du site à partir de leurs SVG.
+
+### Corrections
+
+- Le thème clair et sombre suit le système quand rien n'a été choisi, les pages en cache reçoivent le nouveau script de thème, et les navigateurs qui forcent les pages sombres (Opera GX, Auto Dark Mode de Chromium) gardent le thème choisi.
+- La couleur de la barre du navigateur suit maintenant le bouton de thème au lieu de rester sombre.
+- Le CI échouait sur main parce que le service worker et le manifeste des fichiers commités étaient plus anciens que les pages. Ils sont régénérés, et le workflow passe à actions/checkout v7, actions/setup-node v7 et actions/cache v6, ce qui supprime l'avertissement de dépréciation de Node.js 20.
+
 ## [1.3.1] - 2026-11-13
 
 ### Corrections

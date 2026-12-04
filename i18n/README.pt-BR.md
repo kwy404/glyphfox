@@ -629,6 +629,7 @@ Todo alvo aceita nomes, `--from list.txt` ou `--all`, além de `--size`, `--weig
 - renderize qualquer ícone, fusão ou modificador em **3D**: os traços viram sólidos biselados em argila fosca, plástico brilhante, metal escovado, vidro ou neon, sob cinco configurações de iluminação, com controles de órbita e uma base giratória, exportados como PNG em 1x, 2x ou 4x (transparente, se preferir) ou incorporados em qualquer página com `<glyphfox-3d>`.
 - no **Labs**, escreva ícones em glyph script com pré-visualização ao vivo e exporte um favicon animado, um cursor CSS, SVG e G-code para plotter ou um STL.
 - leia o site inteiro em English, Português (Brasil), Español, Français ou Deutsch, escolhido pelo idioma do navegador na primeira visita ([como o site é traduzido](../docs/I18N.md)).
+- o site é impresso como um pôster de risografia, com um tema claro (papel jornal) e um escuro (papel preto), e os tambores de tinta no cabeçalho trocam a tinta para laranja, rosa, azul, girassol ou verde-azulado ([notas de design](../docs/DESIGN.md)). Os controles personalizados são feitos com [Voodoo.js](https://github.com/kwy404/Voodoo.js).
 
 ## Ícones sociais
 
@@ -666,6 +667,7 @@ npm run typecheck
 npm run check:i18n     # every page translated in every language
 npm test
 npm run serve          # the studio on http://localhost:4173
+npm run art:png        # README banners and social images from their SVGs (needs Chrome or Edge)
 ```
 
 ## Autor

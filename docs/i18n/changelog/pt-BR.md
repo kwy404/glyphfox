@@ -2,6 +2,21 @@
 
 Todas as mudanças relevantes do glyphfox ficam registradas aqui. O formato segue o [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e o projeto usa [Versionamento Semântico](https://semver.org/lang/pt-BR/).
 
+## [1.4.0] - 2026-12-04
+
+### Adicionado
+
+- O site tem um novo design: uma oficina de impressão risográfica. Cada seção é impressa em duas ou três tintas, os títulos saem fora de registro e entram em registro quando o ponteiro se aproxima, os ícones afundam como carimbos de borracha, e o Fenn é uma impressão em papel recortado na página inicial, na página 404 e nos banners. O design está descrito em `docs/DESIGN.md`.
+- Os tambores de tinta no cabeçalho trocam a tinta do site inteiro (laranja, rosa, azul, girassol ou verde-azulado) durante a sessão. Eles formam um grupo de opções que funciona com as setas do teclado.
+- O site não tem mais controles padrão do navegador: os selects abrem uma lista, os campos de cor abrem um seletor de tintas com faixa de matiz e campo hex, os campos numéricos ganham botões de passo, e caixas de seleção, controles deslizantes, campos de arquivo e barras de rolagem são desenhados a tinta. Os controles nativos continuam na página, então todas as ferramentas funcionam como antes, e os novos seguem os padrões WAI-ARIA de cada papel. Eles rodam com Voodoo.js.
+- `npm run art:png` gera os banners do README, a prévia social e a imagem Open Graph do site a partir dos SVGs.
+
+### Corrigido
+
+- O tema claro e escuro segue o sistema quando nada foi escolhido, páginas em cache recebem o novo script de tema, e navegadores que forçam páginas escuras (Opera GX, Auto Dark Mode do Chromium) mantêm o tema escolhido.
+- A cor da barra do navegador agora acompanha o botão de tema em vez de ficar sempre escura.
+- O CI falhava na main porque o service worker e o manifesto de arquivos commitados eram mais antigos que as páginas. Eles foram regerados, e o workflow passou para actions/checkout v7, actions/setup-node v7 e actions/cache v6, o que remove o aviso de descontinuação do Node.js 20.
+
 ## [1.3.1] - 2026-11-13
 
 ### Corrigido

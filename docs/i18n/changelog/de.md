@@ -2,6 +2,21 @@
 
 Alle nennenswerten Änderungen an glyphfox werden hier dokumentiert. Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/), und das Projekt hält sich an [Semantic Versioning](https://semver.org/lang/de/).
 
+## [1.4.0] - 2026-12-04
+
+### Hinzugefügt
+
+- Die Website hat ein neues Design: eine Risografie-Druckerei. Jeder Abschnitt ist in zwei oder drei Farben gedruckt, die Überschriften stehen außer Passer und rasten ein, wenn der Zeiger näher kommt, die Icons drücken sich wie Stempel ein, und Fenn ist ein Scherenschnittdruck auf der Startseite, der 404-Seite und den Bannern. Das Design ist in `docs/DESIGN.md` beschrieben.
+- Farbtrommeln in der Kopfzeile färben die ganze Website für die Sitzung neu ein (Orange, Pink, Blau, Sonnenblume oder Petrol). Sie sind eine Optionsgruppe, die mit den Pfeiltasten funktioniert.
+- Die Website hat keine Standard-Steuerelemente des Browsers mehr: Auswahlfelder öffnen eine Liste, Farbfelder öffnen eine Farbauswahl mit Tintenfeldern, Farbtonleiste und Hex-Feld, Zahlenfelder bekommen Schrittknöpfe, und Kontrollkästchen, Schieberegler, Dateifelder und Bildlaufleisten sind in Tinte gezeichnet. Die nativen Steuerelemente bleiben auf der Seite, daher funktioniert jedes Werkzeug wie bisher, und die neuen folgen den WAI-ARIA-Mustern ihrer Rolle. Sie laufen mit Voodoo.js.
+- `npm run art:png` rendert die README-Banner, die Social-Vorschau und das Open-Graph-Bild der Website aus ihren SVGs.
+
+### Behoben
+
+- Das helle und dunkle Thema folgt dem System, wenn nichts gewählt wurde, zwischengespeicherte Seiten erhalten das neue Theme-Skript, und Browser, die dunkle Seiten erzwingen (Opera GX, Auto Dark Mode von Chromium), behalten das gewählte Thema.
+- Die Farbe der Browserleiste folgt jetzt dem Theme-Schalter, statt dunkel zu bleiben.
+- Das CI schlug auf main fehl, weil der eingecheckte Service Worker und das Asset-Manifest älter waren als die Seiten. Sie sind neu erzeugt, und der Workflow nutzt jetzt actions/checkout v7, actions/setup-node v7 und actions/cache v6, wodurch die Warnung zur Abkündigung von Node.js 20 verschwindet.
+
 ## [1.3.1] - 2026-11-13
 
 ### Behoben

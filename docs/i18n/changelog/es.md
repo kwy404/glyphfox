@@ -2,6 +2,21 @@
 
 Todos los cambios importantes de glyphfox se documentan aquí. El formato sigue [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) y el proyecto usa [Versionado Semántico](https://semver.org/lang/es/).
 
+## [1.4.0] - 2026-12-04
+
+### Añadido
+
+- El sitio tiene un diseño nuevo: un taller de impresión risográfica. Cada sección se imprime en dos o tres tintas, los titulares salen fuera de registro y entran en registro cuando el puntero se acerca, los iconos se hunden como sellos de goma, y Fenn es una impresión en papel recortado en la página de inicio, la página 404 y los banners. El diseño está descrito en `docs/DESIGN.md`.
+- Los tambores de tinta del encabezado cambian la tinta de todo el sitio (naranja, rosa, azul, girasol o verde azulado) durante la sesión. Forman un grupo de opciones que funciona con las flechas del teclado.
+- El sitio ya no tiene controles por defecto del navegador: los selects abren una lista, los campos de color abren un selector de tintas con franja de tono y campo hex, los campos numéricos tienen botones de paso, y las casillas, los controles deslizantes, los campos de archivo y las barras de desplazamiento se dibujan con tinta. Los controles nativos siguen en la página, así que todas las herramientas funcionan como antes, y los nuevos siguen los patrones WAI-ARIA de su rol. Funcionan con Voodoo.js.
+- `npm run art:png` genera los banners del README, la vista previa social y la imagen Open Graph del sitio a partir de sus SVG.
+
+### Corregido
+
+- El tema claro y oscuro sigue al sistema cuando no se eligió nada, las páginas en caché reciben el nuevo script de tema, y los navegadores que fuerzan páginas oscuras (Opera GX, Auto Dark Mode de Chromium) mantienen el tema elegido.
+- El color de la barra del navegador ahora sigue al botón de tema en lugar de quedarse oscuro.
+- El CI fallaba en main porque el service worker y el manifiesto de archivos confirmados eran más antiguos que las páginas. Se regeneraron, y el workflow pasó a actions/checkout v7, actions/setup-node v7 y actions/cache v6, lo que elimina el aviso de obsolescencia de Node.js 20.
+
 ## [1.3.1] - 2026-11-13
 
 ### Corregido

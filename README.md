@@ -630,6 +630,7 @@ Every target takes names, `--from list.txt` or `--all`, plus `--size`, `--weight
 - render any icon, fusion or modifier in **3D**: the strokes become bevelled solids in matte clay, glossy plastic, brushed metal, glass or neon under five lighting setups, with orbit controls and a turntable, exported as PNG at 1x, 2x or 4x (transparent if you like) or embedded on any page with `<glyphfox-3d>`.
 - in **Labs**, write icons in glyph script with a live preview, and export an animated favicon, a CSS cursor, plotter SVG and G-code or an STL.
 - read the whole site in English, Português (Brasil), Español, Français or Deutsch, picked from your browser on the first visit ([how the site is translated](docs/I18N.md)).
+- the site is printed like a risograph poster in a light (newsprint) and a dark (black stock) theme, and the ink drums in the header re-ink it in orange, pink, blue, sunflower or teal ([design notes](docs/DESIGN.md)). Its custom controls are built with [Voodoo.js](https://github.com/kwy404/Voodoo.js).
 
 ## Social icons
 
@@ -701,6 +702,7 @@ npm run typecheck
 npm run check:i18n     # every page translated in every language
 npm test
 npm run serve          # the studio on http://localhost:4173
+npm run art:png        # README banners and social images from their SVGs (needs Chrome or Edge)
 ```
 
 ## Author
