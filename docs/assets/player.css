@@ -208,7 +208,7 @@
   height: 40px;
   padding: 0;
   border: 0;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: transparent;
   color: var(--text);
   cursor: pointer;
@@ -219,7 +219,7 @@
 }
 .gf-player-btn:focus-visible {
   outline-offset: -2px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
 }
 .gf-player-icon {
   display: grid;
@@ -392,7 +392,7 @@
   width: 160px;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--line-3);
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   background: #000 no-repeat;
   box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.9);
 }

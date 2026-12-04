@@ -182,8 +182,8 @@ export function hero() {
   let bounds = [0, 0, 64, 64];
   let sheets = null;
   const paint = () => {
-    const text = token('--text', '#f5f5f6');
-    const accent = token('--accent', '#ff7a1a');
+    const text = token('--swarm-a', '') || token('--text', '#f5f5f6');
+    const accent = token('--swarm-b', '') || token('--accent', '#ff7a1a');
     sheets = { text: atlas(names, text, false), accent: atlas(names, accent, false), textBlur: atlas(names, text, true), accentBlur: atlas(names, accent, true) };
   };
   paint();

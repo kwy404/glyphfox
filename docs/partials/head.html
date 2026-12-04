@@ -2,9 +2,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!--lang:detect--><!--/lang-->
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#07070a">
+<meta name="theme-color" content="#141217">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/syne-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="glyphfox">
@@ -13,6 +14,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="glyphfox: icons that move, morph and fuse" data-i18n-attr="content:home.meta.title">
 <meta name="twitter:card" content="summary_large_image">
-<script>try{var t=localStorage.getItem('gf-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';var r=document.documentElement;if(t==='light'){r.dataset.theme='light';r.style.colorScheme='light';var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#fbfaf8')}}catch(e){}
+<script>try{var k=sessionStorage.getItem('gf-ink');if(k&&/^(pink|blue|sun|teal)$/.test(k))document.documentElement.setAttribute('data-ink',k)}catch(e){}
+try{var t=localStorage.getItem('gf-theme');if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';var r=document.documentElement;if(t==='light'){r.dataset.theme='light';r.style.colorScheme='light';var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content','#f1ebdf')}}catch(e){}
 if('serviceWorker'in navigator&&location.protocol!=='file:'){try{var gfBase=new URL('..',document.querySelector('link[rel=icon]').href).pathname;navigator.serviceWorker.register(gfBase+'sw.js',{scope:gfBase}).catch(function(){})}catch(e){}}</script>
 <!--lang:strings--><!--/lang-->

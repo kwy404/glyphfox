@@ -217,7 +217,7 @@
   place-items: center;
   aspect-ratio: 16 / 9;
   border: 1px solid var(--line);
-  border-radius: 22px;
+  border-radius: var(--radius);
   background: radial-gradient(circle at 50% 40%, var(--accent-soft), transparent 62%), var(--icon-bg);
   overflow: hidden;
 }
@@ -286,7 +286,7 @@
   gap: clamp(6px, 1vw, 10px);
 }
 .wt-strip .tile {
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
 }
 .wt-strip .tile svg {
   width: 56%;
@@ -356,7 +356,7 @@
   gap: 10px;
   padding: 18px 4px 10px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: var(--icon-bg);
   color: var(--text-3);
   transition: color 0.45s var(--ease), border-color 0.45s var(--ease);
@@ -391,7 +391,7 @@
   gap: 7px;
   padding: 14px;
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius);
   background: var(--panel);
 }
 .sy-line {
@@ -442,7 +442,7 @@
   width: 100%;
   aspect-ratio: 1;
   border: 1px solid var(--line);
-  border-radius: 28px;
+  border-radius: var(--radius);
   background:
     linear-gradient(var(--line) 1px, transparent 1px) center / calc(100% / 26) calc(100% / 26),
     linear-gradient(90deg, var(--line) 1px, transparent 1px) center / calc(100% / 26) calc(100% / 26),
@@ -492,7 +492,7 @@
 }
 .md-chips .tile {
   width: 52px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
 }
 .md-chips .tile svg {
   width: 58%;
@@ -558,7 +558,7 @@
   place-items: center;
   aspect-ratio: 1;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: radial-gradient(circle at 50% 42%, var(--accent-soft), transparent 68%), var(--icon-bg);
   overflow: hidden;
 }
@@ -786,7 +786,7 @@
   }
   .sy-icon {
     padding: 12px 2px 8px;
-    border-radius: 12px;
+    border-radius: var(--radius-sm);
   }
   .sy-line i {
     height: 9px;
@@ -818,4 +818,75 @@
 .reduced .grid-stage,
 .reduced .mods-stage {
   margin-bottom: 8px;
+}
+
+/* Riso print shop finish (docs/DESIGN.md): Fenn is a cut paper print in three
+   inks under the icons, the plates sit a little out of register. */
+
+:root {
+  --swarm-a: var(--ink);
+  --swarm-b: var(--blue);
+}
+[data-hero-flow] .hero-mascot {
+  position: absolute;
+  z-index: 0;
+  pointer-events: none;
+}
+[data-hero-flow] .hero-mascot .fill {
+  opacity: 0.92;
+  mix-blend-mode: var(--blend);
+  transform: translate(var(--rx), var(--ry));
+  transition: transform 0.7s var(--spring);
+}
+[data-hero-flow] .hero-mascot path.fill:nth-of-type(1),
+[data-hero-flow] .hero-mascot path.fill:nth-of-type(n + 4) {
+  fill: var(--accent);
+}
+[data-hero-flow] .hero-mascot path.fill:nth-of-type(2) {
+  fill: var(--pink);
+  transform: translate(calc(var(--rx) * -0.8), calc(var(--ry) * -1.2));
+}
+[data-hero-flow] .hero-mascot path.fill:nth-of-type(3) {
+  fill: var(--blue);
+  opacity: 0.85;
+  transform: translate(calc(var(--rx) * -1), calc(var(--ry) * -0.6));
+}
+[data-hero-flow] .hero-mascot ellipse.fill {
+  fill: var(--blue);
+  opacity: 0.4;
+}
+[data-hero-flow] .hero-mascot path:not(.fill) {
+  stroke: var(--ink);
+  stroke-width: 0.5;
+  stroke-opacity: 0.55;
+}
+.flow-tile {
+  fill: color-mix(in srgb, var(--accent) 12%, transparent);
+  stroke: var(--ink);
+  stroke-opacity: 0.6;
+}
+.flow-head {
+  stroke: var(--blue);
+}
+.grid-specs li {
+  border: 1.5px solid var(--line-3);
+  border-radius: 3px;
+  font-size: 11.5px;
+  color: var(--text);
+}
+.grid-specs li:nth-child(odd) {
+  box-shadow: 2px 2px 0 var(--accent);
+}
+.grid-specs li:nth-child(even) {
+  box-shadow: 2px 2px 0 var(--pink);
+}
+.wt-hero {
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  color: var(--pink);
+  background: var(--dots) 0 0 / 12px 12px, var(--icon-bg);
+  box-shadow: 7px 7px 0 -1px var(--plate);
+}
+.wt-spec {
+  color: var(--text);
 }

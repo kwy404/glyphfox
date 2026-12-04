@@ -69,7 +69,7 @@
 .table-wrap {
   overflow-x: auto;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   margin: 16px 0;
 }
 table.props {
@@ -115,7 +115,7 @@ table.props td:first-child {
   width: 112px;
   padding: 16px 8px 10px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--icon-bg);
   color: var(--text);
 }

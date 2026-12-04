@@ -13,6 +13,14 @@
       <a href="changelog.html" data-nav="changelog" data-i18n="nav.changelog">Changelog</a>
     </nav>
     <div class="header-actions">
+      <div class="ink-drums" role="radiogroup" aria-label="Ink of the page" data-i18n-attr="aria-label:ink.label" data-ink-drums>
+        <button type="button" role="radio" aria-checked="true" data-ink="" style="--c:#ff6a13" aria-label="Fluoro orange" data-i18n-attr="aria-label:ink.orange"></button>
+        <button type="button" role="radio" aria-checked="false" data-ink="pink" style="--c:#f2479b" aria-label="Fluoro pink" data-i18n-attr="aria-label:ink.pink"></button>
+        <button type="button" role="radio" aria-checked="false" data-ink="blue" style="--c:#2f4fd8" aria-label="Federal blue" data-i18n-attr="aria-label:ink.blue"></button>
+        <button type="button" role="radio" aria-checked="false" data-ink="sun" style="--c:#ffc21a" aria-label="Sunflower" data-i18n-attr="aria-label:ink.sun"></button>
+        <button type="button" role="radio" aria-checked="false" data-ink="teal" style="--c:#0d8f86" aria-label="Teal" data-i18n-attr="aria-label:ink.teal"></button>
+      </div>
+      <script>(function(g){var r=document.documentElement,b=[].slice.call(g.querySelectorAll('[role=radio]'));function set(v,f){if(v)r.setAttribute('data-ink',v);else r.removeAttribute('data-ink');try{sessionStorage.setItem('gf-ink',v)}catch(e){}b.forEach(function(x){var on=x.getAttribute('data-ink')===v;x.setAttribute('aria-checked',on);x.tabIndex=on?0:-1;if(on&&f)x.focus()})}set(r.getAttribute('data-ink')||'',0);b.forEach(function(x,i){x.addEventListener('click',function(){set(x.getAttribute('data-ink'),1)});x.addEventListener('keydown',function(e){var k=e.key,j=k==='ArrowRight'||k==='ArrowDown'?i+1:k==='ArrowLeft'||k==='ArrowUp'?i-1:k==='Home'?0:k==='End'?b.length-1:-2;if(j===-2)return;e.preventDefault();j=(j+b.length)%b.length;set(b[j].getAttribute('data-ink'),1)})})})(document.currentScript.previousElementSibling)</script>
       <!--lang:menu--><!--/lang-->
       <button class="icon-btn" type="button" data-theme-toggle aria-label="Switch to the light theme" data-i18n-attr="aria-label:theme.light" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"></svg></button>
       <a class="icon-btn hide-sm" href="https://github.com/kwy404/glyphfox" aria-label="glyphfox on GitHub" data-i18n-attr="aria-label:nav.github"><!--gf:git-branch:18--><!--/gf--></a>

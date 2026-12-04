@@ -8,7 +8,7 @@
   margin: 18px 0 0;
   padding: 16px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--panel);
 }
 .smart-controls .seg {
@@ -63,7 +63,7 @@
   min-height: 72px;
   padding: 18px 20px;
   border: 1px solid var(--line);
-  border-radius: 14px;
+  border-radius: var(--radius);
   background: var(--icon-bg);
   color: var(--text);
 }

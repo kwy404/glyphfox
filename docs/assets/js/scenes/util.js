@@ -112,5 +112,5 @@ export const token = (name, fallback) => getComputedStyle(document.documentEleme
 
 /** Calls fn when the page theme changes. */
 export function onTheme(fn) {
-  new MutationObserver(fn).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  new MutationObserver(fn).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-ink'] });
 }

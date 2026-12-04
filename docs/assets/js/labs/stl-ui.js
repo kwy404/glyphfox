@@ -242,7 +242,7 @@ export function init() {
   new MutationObserver(() => {
     makePalette();
     redraw();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-ink'] });
   $('[data-st-act="download"]').addEventListener('click', () => {
     const icon = src.icon();
     if (!icon) return;
