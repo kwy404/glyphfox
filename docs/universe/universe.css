@@ -199,7 +199,7 @@
   padding-left: 42px;
   padding-right: 44px;
   font-size: 15px;
-  border-radius: 13px;
+  border-radius: var(--radius-sm);
 }
 .uv-topbar .search kbd {
   position: absolute;
@@ -241,7 +241,7 @@
   height: var(--cell, 72px);
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   background: var(--icon-bg);
   color: var(--text);
   cursor: pointer;
@@ -555,7 +555,7 @@
 }
 .uv-views a {
   padding: 8px 14px;
-  border-radius: 10px;
+  border-radius: var(--radius-sm);
   color: var(--text-2);
   font-size: 14px;
   font-weight: 600;
