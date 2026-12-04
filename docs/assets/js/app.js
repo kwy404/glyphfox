@@ -2,6 +2,7 @@
 // navigation, copy and download helpers, code highlighting and reveals.
 
 import * as gf from '../../vendor/glyphfox.js';
+import { setupControls } from './controls.js';
 
 export { gf };
 
@@ -246,6 +247,8 @@ function setupTheme() {
     } catch {
       // private mode
     }
+    const meta = document.querySelector('meta[name=theme-color]');
+    if (meta) meta.setAttribute('content', light ? '#f1ebdf' : '#141217');
     paint();
   });
   loadIcons().then(paint);
@@ -371,6 +374,7 @@ export function start() {
   setupCopyButtons();
   highlightAll();
   setupUpdates();
+  setupControls();
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
